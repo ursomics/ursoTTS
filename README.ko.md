@@ -255,13 +255,13 @@ MIT © 2026 Ursus (@ursomics). Chatterbox는 © Resemble AI, MIT 라이선스입
 
 함께 들어 있는 **Poppins** 글꼴은 © The Poppins Project Authors이며, SIL Open Font License 1.1을 따릅니다(`ursotts/assets/fonts/OFL.txt`).
 
-`docs/brand/`의 ursoTTS 이름, 로고, 곰 그림은 © 2026 Ursus (@ursomics)이며 MIT 라이선스 대상이 아닙니다.
+`docs/brand/`의 ursoTTS 이름, 로고, 마스코트 그림은 © 2026 Ursus (@ursomics)이며 MIT 라이선스 대상이 아닙니다.
 
 이 프로젝트는 Anthropic과 제휴 관계가 없으며, Anthropic의 후원을 받지 않습니다. Claude와 Claude Code는 Anthropic의 상표입니다.
 
 ---
 
 <p align="center">
-  <img src="docs/brand/avatar_160.png" width="72" alt="ursoTTS 곰"><br>
-  <sub>Made with <img src="docs/brand/avatar_160.png" height="18" alt="ursoTTS bear"> by <a href="https://github.com/ursomics">ursomics@GitHub</a> · <a href="https://ursomics.com">ursomics.com</a> · <a href="https://youtube.com/@ursomics">@ursomics</a></sub>
+  <img src="docs/brand/avatar_160.png" width="72" alt="ursoTTS 마스코트"><br>
+  <sub>Made with <img src="docs/brand/avatar_160.png" height="18" alt="ursoTTS mascot"> by <a href="https://github.com/ursomics">ursomics@GitHub</a> · <a href="https://ursomics.com">ursomics.com</a> · <a href="https://youtube.com/@ursomics">@ursomics</a></sub>
 </p>

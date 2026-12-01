@@ -43,7 +43,7 @@ def _data_uri(path: Path) -> str:
 
 
 def _logo_data_uri() -> str:
-    """The small bear mark used in the footer."""
+    """The small mascot mark used in the footer."""
     return _data_uri(WEB / "mark_96.png")
 
 
@@ -429,7 +429,7 @@ def build_app(cfg: dict) -> gr.Blocks:
         gr.HTML(f"""
 <div class="urso-foot">
   <div>Only clone your own voice, or a voice you have permission to use.</div>
-  <div class="urso-credit">Made with <img src="{_logo_data_uri()}" alt="ursoTTS bear"> by
+  <div class="urso-credit">Made with <img src="{_logo_data_uri()}" alt="ursoTTS mascot"> by
     <a href="{GITHUB}" target="_blank" rel="noopener">ursomics@GitHub</a> ·
     <a href="{WEBSITE}" target="_blank" rel="noopener">ursomics.com</a> ·
     <a href="{YOUTUBE}" target="_blank" rel="noopener">@ursomics</a></div>

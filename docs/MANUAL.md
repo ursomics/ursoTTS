@@ -972,6 +972,6 @@ slower and slightly more expressive, then re-render output/test1.wav.
 ---
 
 <p align="center">
-  <img src="brand/avatar_160.png" width="64" alt="ursoTTS bear"><br>
+  <img src="brand/avatar_160.png" width="64" alt="ursoTTS mascot"><br>
   <sub>ursoTTS · © 2026 Ursus (@ursomics)</sub>
 </p>

@@ -251,13 +251,13 @@ MIT © 2026 Ursus (@ursomics). Chatterbox is © Resemble AI, MIT License.
 
 The bundled **Poppins** font is © The Poppins Project Authors, under the SIL Open Font License 1.1 (`ursotts/assets/fonts/OFL.txt`).
 
-The ursoTTS name, logo and bear artwork in `docs/brand/` are © 2026 Ursus (@ursomics) and are not covered by the MIT license.
+The ursoTTS name, logo and mascot artwork in `docs/brand/` are © 2026 Ursus (@ursomics) and are not covered by the MIT license.
 
 Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
 
 ---
 
 <p align="center">
-  <img src="docs/brand/avatar_160.png" width="72" alt="ursoTTS bear"><br>
-  <sub>Made with <img src="docs/brand/avatar_160.png" height="18" alt="ursoTTS bear"> by <a href="https://github.com/ursomics">ursomics@GitHub</a> · <a href="https://ursomics.com">ursomics.com</a> · <a href="https://youtube.com/@ursomics">@ursomics</a></sub>
+  <img src="docs/brand/avatar_160.png" width="72" alt="ursoTTS mascot"><br>
+  <sub>Made with <img src="docs/brand/avatar_160.png" height="18" alt="ursoTTS mascot"> by <a href="https://github.com/ursomics">ursomics@GitHub</a> · <a href="https://ursomics.com">ursomics.com</a> · <a href="https://youtube.com/@ursomics">@ursomics</a></sub>
 </p>
