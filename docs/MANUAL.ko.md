@@ -1055,6 +1055,6 @@ Claude Code에게 문제를 말로 설명하면 잘 됩니다:
 ---
 
 <p align="center">
-  <img src="brand/avatar_160.png" width="64" alt="ursoTTS 마스코트"><br>
+  <img src="brand/avatar_160.png" width="64" alt="ursoTTS 로고"><br>
   <sub>ursoTTS · © 2026 Ursus (@ursomics)</sub>
 </p>
