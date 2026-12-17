@@ -348,7 +348,7 @@ The first real run downloads the Chatterbox model (a few GB). After that it star
 ```
 Start the web UI with `ursotts ui`.
 ```
-How to use each tab is explained in [chapter 6](#6-using-the-web-ui).
+How to use each page is explained in [chapter 6](#6-using-the-web-ui).
 
 **When something breaks**, don't describe it, point at it:
 ```
@@ -449,11 +449,11 @@ The web UI is a second way to use ursoTTS: the same features as the terminal com
 
 | Task | Web UI | Terminal |
 |---|---|---|
-| Make narration from text | **Speak** tab | `ursotts say` |
-| Choose or record a voice | **Speak** tab → *My saved voices* or *Record or upload a new sample* | change `voices:` in `config.yaml` |
-| Adjust the speaking style | **Speak** tab → *Speaking style* sliders | edit `config.yaml` |
-| Fix a word's pronunciation | **Pronunciation** tab | edit `pronunciations.yaml` |
-| Render a whole folder | **Batch** tab | `ursotts batch` |
+| Make narration from text | **Speak** page | `ursotts say` |
+| Choose or record a voice | **Speak** page → *My saved voices* or *Record or upload a new sample* | change `voices:` in `config.yaml` |
+| Adjust the speaking style | **Speak** page → *Speaking style* sliders | edit `config.yaml` |
+| Fix a word's pronunciation | **Pronunciation** page | edit `pronunciations.yaml` |
+| Render a whole folder | **Batch** page | `ursotts batch` |
 
 ### 6.1 Start and stop it
 
@@ -469,7 +469,20 @@ ursotts ui
 
 ![The terminal after running ursotts ui](images/terminal-ui-start.png)
 
-Your browser opens **http://127.0.0.1:7860**. The page runs only on your computer; nothing is uploaded. It follows your system's light or dark mode.
+Your browser opens **http://127.0.0.1:7860**. The page runs only on your computer; nothing is uploaded.
+
+The page is laid out like the desktop app (see [chapter 7](#7-using-the-ursotts-desktop-app)). The **sidebar** on the left has:
+
+<img src="images/webui-sidebar.png" width="230" align="right" alt="The web UI sidebar: steps, run button and switches">
+
+- **NARRATION:** the three steps, **1 Speak**, **2 Pronunciation** and **3 Batch**. Click one to open its page; the open page is coral.
+- The **coral button** under the steps runs the open page: *Generate narration*, *Listen to all* or *Render all scripts*.
+- **TEXT SIZE:** small, normal or large text.
+- **THEME:** **☀︎ Light**, **Auto** (follows your computer's light or dark setting) or **☾ Dark**.
+- **LANGUAGE:** **EN** or **한국어** switches every label, button and message between English and Korean. What you've typed stays.
+
+The page remembers these choices, and the last page you opened, the next time you open it in the same browser.
+<br clear="right">
 
 - The first **Generate** loads the voice model, which takes a little while (and downloads it on the very first run). After that, it's quick.
 - **Keep the terminal (or the Claude Code session) open** while you use the page. Closing it stops the web UI.
@@ -483,22 +496,23 @@ Your browser opens **http://127.0.0.1:7860**. The page runs only on your compute
 | `ursotts ui --engine dummy` | Test the page without the voice model (plays a tone) |
 | `ursotts ui --share` | Create a temporary **public** link; only use it when you mean to |
 
-### 6.2 Speak tab: make narration
+### 6.2 Speak page: make narration
 
-![The Speak tab: (1) script, (2) language, (3) voice, (4) saved voices, (5) generate, (6) narration player, (7) files, (8) speaking style](images/webui-01-speak.png)
+![The Speak page: (1) script, (2) language, (3) voice, (4) saved voices, (5) generate, (6) narration player, (7) files, (8) speaking style, (9) the sidebar's run button](images/webui-01-speak.png)
 
 1. **Script:** paste your narration. Blank lines become paragraph pauses, `[pause 1.5]` adds a pause, and lines starting with `#` are skipped, exactly as in a script file (see [9.2](#92-write-scripts)).
 2. **Language:** *Auto* detects English or Korean sentence by sentence. Choose *English* or *Korean* to read everything in one language and one voice, like `@lang en` / `@lang ko`.
 3. **Voice:** *My saved voices* uses the samples in your `voices` folder; *Record or upload a new sample* lets you use a new one (see [6.3](#63-try-a-different-voice)).
-4. **English voice / Korean voice:** pick a sample file for each language from the `voices` folder. Click **Refresh** after adding new files to the folder.
+4. **English voice / Korean voice:** pick a sample file for each language from the `voices` folder. Click **↻ Refresh list** after adding new files to the folder.
 5. **Generate narration:** creates the audio.
 6. **Narration:** play the result right in the page.
 7. **Download:** the WAV, MP3, SRT subtitles and the script as text. All four are also saved in `output/ui/`, named by date and time (for example `ui_20261103_142501.mp3`), so nothing is lost when you close the page.
-8. **Speaking style:** click it to open the sliders that shape how it sounds (see [6.4](#64-speaking-style)).
+8. **Speaking style:** sliders that shape how it sounds (see [6.4](#64-speaking-style)).
+9. **The sidebar's coral button** does the same as *Generate narration* while the Speak page is open.
 
 ### 6.3 Try a different voice
 
-![Recording or uploading a new voice sample, and keeping it](images/webui-02-voice.png)
+<img src="images/webui-02-voice.png" width="420" alt="Recording or uploading a new voice sample, and keeping it">
 
 Choose **Record or upload a new sample** under *Voice*. A recording box appears:
 
@@ -507,19 +521,19 @@ Choose **Record or upload a new sample** under *Voice*. A recording box appears:
 
 ursoTTS converts the sample automatically (mono, 24 kHz, at most 30 seconds), so any recording or file works. Samples shorter than 3 seconds are refused.
 
-**To keep the voice**, type a name under **Keep this voice as** (for example `my_voice_ko`) and click **Save to my voices**. It's saved in your `voices` folder and appears in the English and Korean voice lists under *My saved voices*.
+**To keep the voice**, type a name under **Keep as** (for example `my_voice_ko`) and click **Save to my voices**. It's saved in your `voices` folder and appears in the English and Korean voice lists under *My saved voices*.
 
 ### 6.4 Speaking style
 
-![The Speaking style panel opened under the download list](images/webui-05-speaking-style.png)
+![The Speaking style card at the bottom of the Speak page](images/webui-05-speaking-style.png)
 
-Click **Speaking style** under the download list (8 in the Speak tab picture) to open the sliders:
+The **Speaking style** card is at the bottom of the Speak page (8 in the Speak page picture):
 
 | Slider | Effect |
 |---|---|
-| **Expressiveness** | Lower is calm, like a lecture; higher is more animated |
-| **Pacing** | Lower is slower and more deliberate |
-| **Variation** | Higher gives more varied speech |
+| **Expressiveness** (calm … animated) | Lower is calm, like a lecture; higher is more animated |
+| **Pacing** (slower … faster) | Lower is slower and more deliberate |
+| **Variation** (steady … varied) | Higher gives more varied speech |
 | **Seed** | The same seed gives the same take; change it to hear a different version |
 
 Changes apply to the next generation and last until you stop the web UI. They aren't written to `config.yaml`. When you find settings you like, ask Claude Code to copy them there:
@@ -527,9 +541,9 @@ Changes apply to the next generation and last until you stop the web UI. They ar
 Set exaggeration 0.4, cfg_weight 0.45 and seed 7 in @config.yaml.
 ```
 
-### 6.5 Pronunciation tab: fix a word
+### 6.5 Pronunciation page: fix a word
 
-![The Pronunciation tab: (1) the word and language, (2) suggest, (3) versions, (4) listen, (5) results, (6) best version, (7) save](images/webui-03-pronunciation.png)
+![The Pronunciation page: (1) the word and language, (2) suggest, (3) versions, (4) listen, (5) results, (6) best version, (7) save](images/webui-03-pronunciation.png)
 
 1. Type the **word** and choose the **language**.
 2. Click **Suggest spellings** to fill in a few versions in the project style.
@@ -541,11 +555,11 @@ Set exaggeration 0.4, cfg_weight 0.45 and seed 7 in @config.yaml.
 
 How to write spellings that sound smooth is explained in [9.3](#93-fix-pronunciation).
 
-### 6.6 Batch tab: render a whole folder
+### 6.6 Batch page: render a whole folder
 
-![The Batch tab: (1) folders, (2) new folder, (3) render everything again, (4) start, (5) progress](images/webui-04-batch.png)
+![The Batch page: (1) folders, (2) new folder, (3) render everything again, (4) start, (5) progress](images/webui-04-batch.png)
 
-1. **Scripts folder** and **Output folder:** choose from the folders in the project. The scripts in the chosen folder are listed below. You can also type a path. Click **Refresh** after adding folders outside the web UI.
+1. **Scripts folder** and **Output folder:** choose from the folders in the project. The scripts in the chosen folder are listed below. You can also type a path. Click **↻ Refresh list** after adding folders outside the web UI.
 2. **New folder:** type a name (for example `output/episode1`) and click **Create folder**. The new folder becomes the output folder. An output folder that doesn't exist yet is also created automatically when you render.
 3. **Render everything again:** tick it to redo scripts that haven't changed. Otherwise they're skipped.
 4. **Render all scripts:** starts the batch.
@@ -644,16 +658,7 @@ Not sure which Mac you have? Choose  → **About This Mac**: *Chip: Apple M…* 
 
 **First open on a Mac.** The Mac apps are signed and notarized by Apple, so ursoTTS opens with a normal double-click. The first time, macOS may ask *"ursoTTS" is an app downloaded from the Internet. Are you sure you want to open it?*: click **Open**.
 
-Using version 1.0.0, which wasn't signed yet? Then macOS blocks it the first time and you confirm once:
-
-1. Open **ursoTTS** from Applications. macOS says it can't verify the app; click **Done**.
-2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
-3. Next to *"ursoTTS" was blocked to protect your Mac*, click **Open Anyway**.
-4. In the confirmation, click **Open Anyway** again and approve with your password or Touch ID.
-
-![Privacy & Security: Open Anyway next to "ursoTTS was blocked"](images/install-02-privacy-security.png)
-
-![The confirmation: Open Anyway](images/install-03-open-anyway.png)
+Still using version 1.0.0, which wasn't signed? Update to the latest version; until then, macOS asks you to allow it once in **System Settings → Privacy & Security → Open Anyway**.
 
 **First open on Windows.** Microsoft Defender SmartScreen may stop the installer the first time:
 
@@ -889,7 +894,7 @@ Convert ~/Desktop/my_voice_en.m4a to voices/my_voice_en.wav: mono, 24 kHz,
 trim silence at the start and end. Tell me the final length in seconds.
 ```
 
-You can also record a sample directly in the web UI (**Speak** tab → *Record or upload a new sample*) or in the desktop app (**● Record a voice sample…**, or **+ Add voice file…** for an existing recording).
+You can also record a sample directly in the web UI (**Speak** page → *Record or upload a new sample*) or in the desktop app (**● Record a voice sample…**, or **+ Add voice file…** for an existing recording).
 
 **A sample made by another TTS service works for testing**, but cloning a clone loses some naturalness. Your own recording gives the best result.
 
@@ -953,7 +958,7 @@ The project ships with about 60 bioinformatics terms. Entries marked *tested* ha
 2. **Only if that sounds wrong**, spell the letters with dots: `NANOG: N.A.N.O.G.`
 3. **Otherwise** (CD8, TP53, IL2RA), spell the letters: `TP53: T.P. fifty-three`.
 
-The Pronunciation tab follows the same order: for a gene whose second letter is a vowel, it suggests the word form first.
+The Pronunciation page follows the same order: for a gene whose second letter is a vowel, it suggests the word form first.
 
 #### Test by ear
 
@@ -965,7 +970,7 @@ ursotts batch examples output/pron_test
 
 Listen to each MP3 with its SRT file open; the subtitles show which sentence is playing, so you can find the exact word that sounds off.
 
-#### Fix a word: the Pronunciation tab
+#### Fix a word: the Pronunciation page
 
 Open `ursotts ui` and go to **Pronunciation**:
 

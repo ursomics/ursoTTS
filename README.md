@@ -37,7 +37,7 @@ Built for the [@ursomics](https://youtube.com/@ursomics) bioinformatics video se
 📖 **New here? Read the [manual](docs/MANUAL.md).** It covers setup with Claude Code (VS Code, the desktop app or the CLI), the web UI, terminal commands, writing scripts and fixing pronunciation.
 
 <p align="center">
-  <img src="docs/images/webui-tabs.gif" alt="ursoTTS web UI: the Speak, Pronunciation and Batch tabs" width="92%">
+  <img src="docs/images/webui-tabs.gif" alt="ursoTTS web UI: the Speak, Pronunciation and Batch pages, and the dark theme" width="92%">
   <br><sub><b>Speak</b>: generate narration in your voice · <b>Pronunciation</b>: compare spellings by ear · <b>Batch</b>: render a whole folder</sub>
 </p>
 
@@ -140,13 +140,13 @@ ursotts ui
 
 This opens **http://127.0.0.1:7860**. It runs only on your computer, so nothing is uploaded anywhere.
 
-It follows your system's light or dark mode.
+It looks like the desktop app: the three steps in a sidebar, a button that runs the open page, and switches for text size, **Light / Auto / Dark** theme and the interface language (**EN ⇄ 한국어**).
 
-- **Speak tab:** paste a script, choose a language and a saved voice for each language, and click **Generate narration**. To use a new voice, choose *Record or upload a new sample*, record 10–30 seconds, and keep it with **Save to my voices**. Adjust expressiveness, pacing and variation under **Speaking style**. Results are saved in `output/ui/`.
-- **Pronunciation tab:** hear several spellings of a word side by side and save the best one.
-- **Batch tab:** choose a scripts folder and an output folder (or create a new one), then render them all, the same as `ursotts batch`.
+- **Speak:** paste a script, choose a language and a saved voice for each language, and click **Generate narration**. To use a new voice, choose *Record or upload a new sample*, record 10–30 seconds, and keep it with **Save to my voices**. Adjust expressiveness, pacing and variation under **Speaking style**. Results are saved in `output/ui/`.
+- **Pronunciation:** hear several spellings of a word side by side and save the best one.
+- **Batch:** choose a scripts folder and an output folder (or create a new one), then render them all, the same as `ursotts batch`.
 
-A step-by-step guide to every tab is in the [manual](docs/MANUAL.md#6-using-the-web-ui).
+A step-by-step guide to every page is in the [manual](docs/MANUAL.md#6-using-the-web-ui).
 
 ### As a desktop app
 
