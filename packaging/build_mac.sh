@@ -66,7 +66,12 @@ STAGE=dist/dmg && rm -rf "$STAGE" && mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"          # drag-to-install shortcut
 DMG="dist/ursoTTS-${VERSION}-${LABEL}.dmg"
-hdiutil create -volname "ursoTTS ${VERSION}" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+# hdiutil sometimes fails with "Resource busy" on build machines; try a few times.
+for attempt in 1 2 3 4 5; do
+  if hdiutil create -volname "ursoTTS ${VERSION}" -srcfolder "$STAGE" -ov -format UDZO "$DMG"; then break; fi
+  if [ "$attempt" = 5 ]; then echo "hdiutil failed 5 times"; exit 1; fi
+  echo "hdiutil failed (attempt $attempt); retrying in 15 s…"; sleep 15
+done
 
 if [ -n "${MAC_SIGN_IDENTITY:-}" ]; then
   codesign --force --timestamp --sign "$MAC_SIGN_IDENTITY" "$DMG"
