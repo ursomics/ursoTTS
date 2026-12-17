@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="brand/ursotts_logo_360.png" width="180" alt="ursoTTS 로고">
+  <img src="brand/ursotts_mark_360.png" width="180" alt="ursoTTS U-bear 로고">
 </p>
 
 <h1 align="center">ursoTTS™ 매뉴얼</h1>
@@ -408,7 +408,7 @@ pip install -e ".[all]"을 실행하고 `ursotts check`를 실행해 줘.
 
 ![git pull로 업데이트하는 요청](images/KO_4.8.2_prompt.png)
 
-다시 설치하는 데는 잠깐이면 되고, 새 버전에 필요한 패키지도 함께 설치됩니다. 그다음 차례로 확인하세요: `ursotts check` → `ursotts ui` → `ursotts app`. 데스크톱 앱이 Tkinter가 없다고 하면 [7장](#7-ursotts-데스크톱-앱-쓰기)을 참고하세요.
+다시 설치하는 데는 잠깐이면 되고, 새 버전에 필요한 패키지도 함께 설치됩니다. 그다음 차례로 확인하세요: `ursotts check` → `ursotts ui` → `ursotts app`. 데스크톱 앱이 PySide6가 없다고 하면 `pip install -e ".[all]"`로 다시 설치하세요([7장](#7-ursotts-데스크톱-앱-쓰기) 참고).
 
 <sub>[↑ 목차로](#목차)</sub>
 
@@ -577,13 +577,11 @@ ursoTTS가 샘플을 자동으로 변환하므로(모노, 24 kHz, 최대 30초) 
 
 ## 7. ursoTTS 데스크톱 앱 쓰기
 
-웹 UI와 같은 기능을 VS Code Dark 스타일의 일반 창에서 씁니다. Python 환경에서 실행하거나(`ursotts app`), Python 없이 설치할 수 있습니다 ([7.2](#72-python-없이-설치하기-dmg--exe) 참고).
+웹 UI와 같은 기능을 일반 창에서 씁니다. PySide6(Qt)로 만들었고, 다른 urso 도구와 같은 구성입니다. 왼쪽 사이드바에 단계가 있고, 가운데에 현재 페이지, 그 아래에 Output 기록이 있습니다. Python 환경에서 실행하거나(`ursotts app`), Python 없이 설치할 수 있습니다 ([7.2](#72-python-없이-설치하기-mac-windows-linux) 참고).
 
 ### 7.1 데스크톱 앱 시작하기
 
-![VS Code Dark 스타일의 ursoTTS 데스크톱 앱](images/app-speak.png)
-
-브라우저 탭보다 일반 창이 편하다면 데스크톱 앱을 쓰세요. 같은 기능을 VS Code Dark 스타일로 제공합니다.
+![ursoTTS 데스크톱 앱: 다크 테마의 Speak 페이지](images/app-speak.png)
 
 Claude Code에서 **시작하기**:
 
@@ -605,44 +603,68 @@ ursotts app
 
 이 스크린샷의 첫 줄은 가장 흔한 실수입니다. 프로젝트 폴더로 이동해 환경을 켜기 전에는 `ursotts app`이 *command not found*로 나옵니다.
 
-`.dmg`나 `.exe`로 설치했다면 ([7.2](#72-python-없이-설치하기-dmg--exe) 참고) 다른 앱처럼 **ursoTTS**를 열기만 하면 됩니다.
+설치 파일로 설치했다면 ([7.2](#72-python-없이-설치하기-mac-windows-linux) 참고) 다른 앱처럼 **ursoTTS**를 열기만 하면 됩니다.
 
 | 부분 | 기능 |
 |---|---|
-| **액티비티 바** (맨 왼쪽) | 마이크는 Speak, 텍스트는 Pronunciation, 폴더는 Batch, 터미널은 Claude Code 화면을 엽니다. 아래쪽 톱니바퀴를 누르면 `config.yaml`을 엽니다. 현재 선택한 화면은 코랄색으로 표시됩니다 |
-| **사이드바** | 언어와 목소리를 선택하고 말투를 조정할 수 있습니다. **● Record a voice sample…**로 바로 녹음하거나 **+ Add voice file…**로 목소리 파일을 추가하고, 생성된 파일 목록도 확인할 수 있습니다. 가장자리를 끌어 너비를 조절합니다 |
-| **편집기** | 대본을 편집합니다. 줄 번호가 표시되고 주석, `@lang`, `[pause]`가 색으로 구분됩니다. **Open…**, **Save as…**, **Generate narration** 버튼을 사용할 수 있습니다 |
-| **OUTPUT 패널** | 시간이 표시되는 실시간 기록을 보여 줍니다. **⌘J**를 눌러 패널을 표시하거나 숨깁니다 |
+| **NARRATION / 내레이션** (사이드바) | 세 단계 **1 Speak(말하기)**, **2 Pronunciation(발음)**, **3 Batch(일괄 처리)**. 열린 페이지는 코랄색, 끝난 단계는 초록색으로 표시됩니다. 각 단계 아래의 회색 줄은 지금 상태를 알려 줍니다(예: *2 scripts · 1 to render*, *unsaved changes in intro.txt*). |
+| **코랄색 버튼** (단계 아래) | 열린 페이지를 실행합니다: **Generate narration**, **Listen to all**, **Render all scripts** (**⌘↵**) |
+| **TOOLS / 도구** (사이드바) | **Claude Code**: 말로 요청해 앱을 바꿉니다([7.3](#73-claude-code로-앱-바꾸기) 참고) |
+| **TEXT SIZE · THEME · LANGUAGE** (사이드바 아래) | 한 번 눌러 바꾸는 스위치입니다. 아래 설명을 참고하세요 |
+| **페이지** (가운데) | 위에서 아래로 카드가 있습니다. Speak는 **Script**(줄 번호가 있고 주석, `@lang`, `[pause]`를 색으로 구분하는 편집기), **Voice and language**, **Speaking style**, **Output files** |
+| **Output** (아래) | 시간이 표시되는 실시간 기록입니다. 위쪽 손잡이를 끌어 높이를 바꾸고, **⌘J**로 보이거나 숨깁니다 |
 | **상태 표시줄** | 버전, 엔진, 목소리 모델의 로드 상태를 보여 줍니다 |
 
-<p><img src="images/app-pronunciation.png" width="49%" alt="데스크톱 앱: Pronunciation 화면"> <img src="images/app-batch.png" width="49%" alt="데스크톱 앱: Batch 화면"></p>
+<p><img src="images/app-pronunciation.png" width="49%" alt="데스크톱 앱: Pronunciation 페이지"> <img src="images/app-batch.png" width="49%" alt="데스크톱 앱: Batch 페이지"></p>
 
-단축키: **⌘↵** 현재 화면 실행, **⌘1–4** 화면 전환, **⌘O** 대본 열기, **⌘S** 저장(**⇧⌘S** 다른 이름으로 저장), **⌘+** / **⌘−** 확대·축소(70~160%), **⌘0** 원래 크기(100%), **⌘K ⌘T** 색상 테마 선택. Batch의 폴더 창에는 **New Folder** 버튼이 있습니다. 창 크기, 확대 수준, 패널, 마지막 화면, 대본, 폴더를 기억합니다.
+**사이드바 아래의 스위치.** 누르는 즉시 적용되고, 고른 값을 기억합니다:
 
-데스크톱 앱은 Tkinter를 쓰며, python.org의 Python에는 기본으로 들어 있습니다. Homebrew의 Python이라면 `brew install python-tk@3.13`(내 Python 버전에 맞게)으로 한 번 설치하세요. 웹 UI는 어느 쪽이든 그대로 작동합니다.
+<img src="images/app-switches.png" width="280" alt="TEXT SIZE, THEME, LANGUAGE 스위치">
 
-**색상 테마.** **View → Color Theme**을 고르거나 VS Code처럼 **⌘K** 다음 **⌘T**를 누르세요. Dark+, Light+, ursoTTS Cream, Monokai, Solarized Dark, Solarized Light, High Contrast 중에서 고를 수 있습니다. 창이 1초 정도 만에 새 색으로 다시 시작되며, 대본·폴더·레이아웃은 그대로 유지됩니다. 저장하지 않은 변경 사항이 있으면 먼저 묻습니다.
+- **TEXT SIZE(글자 크기):** 작게, 보통, 크게 **A**. 다른 크기는 **View → Bigger text / Smaller text**(**⌘+** / **⌘−**)를 쓰고, **⌘0**은 보통 크기로 돌아갑니다.
+- **THEME(테마):** **☀︎ Light**, **Auto**(컴퓨터의 라이트/다크 설정을 따름), **☾ Dark**.
+- **LANGUAGE(언어):** **EN** 또는 **한국어**를 누르면 모든 메뉴, 버튼, 안내 문구가 영어와 한국어 사이에서 바뀝니다. **⌘L**(**View → Language → Switch EN ⇄ KO**)을 누르면 두 언어를 오갑니다. 대본, 목소리, 설정, 불러온 목소리 모델은 그대로이고 화면의 글자만 바뀝니다. (내레이션을 만드는 중에는 끝난 뒤에 바꾸세요.)
+- **Open config.yaml(config.yaml 열기)**은 목소리와 내레이션 설정 파일을 텍스트 편집기로 엽니다.
 
-**저장과 닫기.** 내레이션 파일은 만들어지는 즉시 `output/app/`에 저장되고, 편집기의 내용은 다음에 열 때 그대로 남아 있습니다. 열거나 저장한 파일의 대본이라면 탭의 **●** 표시가 저장하지 않은 변경 사항을 뜻하며, 닫기 전에 저장할지 묻습니다. 내레이션을 만드는 중에 끄려고 할 때도 먼저 확인합니다.
+<p><img src="images/app-speak-light.png" width="49%" alt="라이트 테마의 Speak 페이지"> <img src="images/app-korean.png" width="49%" alt="화면 언어를 한국어로 바꾼 같은 페이지"></p>
+
+이 설명서는 영어 화면의 이름을 쓰고, 필요한 곳에는 한국어 화면의 이름을 괄호에 함께 적습니다.
+
+단축키: **⌘↵** 열린 페이지 실행, **⌘1–4** 페이지 전환, **⌘O** 대본 열기, **⌘S** 저장(**⇧⌘S** 다른 이름으로 저장), **⌘J** Output 보이기/숨기기, **⌘L** EN ⇄ KO 전환, **⌘,** `config.yaml` 열기. Windows와 Linux에서는 **⌘** 대신 **Ctrl**을 누릅니다. Batch의 폴더 창에는 **New Folder** 버튼이 있습니다. 창 크기, 글자 크기, 테마, 언어, 마지막 페이지, 대본, 폴더를 기억합니다.
+
+데스크톱 앱은 **PySide6**(Qt)로 만들었으며, `pip install -e ".[all]"`이 함께 설치합니다. Homebrew의 Python을 포함해 Python 3.10 이상이면 어느 것이든 됩니다. ursoTTS를 일부만 설치했다면 `pip install -e ".[app]"`로 추가하세요. Linux에서는 Qt에 필요한 시스템 라이브러리를 한 번 설치합니다: `sudo apt install libxcb-cursor0 libxkbcommon-x11-0 libegl1`. 웹 UI는 어느 쪽이든 그대로 작동합니다.
+
+**저장과 닫기.** 내레이션 파일은 만들어지는 즉시 `output/app/`에 저장되고, 편집기의 내용은 다음에 열 때 그대로 남아 있습니다. 열거나 저장한 파일의 대본이라면 창 제목과 Speak 단계에 저장하지 않은 변경 사항이 표시되며, 닫기 전에 저장할지 묻습니다. 내레이션을 만드는 중에 끄려고 할 때도 먼저 확인합니다.
 
 **터미널을 열어 두지 않고 쓰기.** `ursotts app`은 실행한 터미널 창이 열려 있어야 합니다. 두 가지 방법이 있습니다:
 
 - `ursotts app --detach`는 앱을 백그라운드에서 시작합니다. 터미널은 바로 닫아도 됩니다.
 - `ursotts make-launcher`(또는 앱의 **File → Create launcher…**)는 더블클릭으로 여는 실행 아이콘을 만듭니다. Mac은 홈 폴더의 응용 프로그램(Applications)에 **ursoTTS**가 생기고(원하면 Dock으로 끌어다 놓기), Windows는 바탕 화면과 시작 메뉴에 바로 가기가, Linux는 앱 메뉴에 항목이 생깁니다. 프로젝트 폴더 안에서 한 번만 실행하세요.
 
-### 7.2 Python 없이 설치하기 (.dmg / .exe)
+### 7.2 Python 없이 설치하기 (Mac, Windows, Linux)
 
 ![ursoTTS 설치 창: ursoTTS를 응용 프로그램으로 끌어다 놓기](images/install-01-dmg.png)
 
-Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을 일반 설치 파일로도 제공합니다. [최신 릴리스](https://github.com/ursomics/ursotts/releases/latest)에서 받으세요. Apple Silicon Mac은 `ursoTTS-1.0.0-mac-arm64.dmg`(열고 ursoTTS를 응용 프로그램으로 끌어다 놓기), Windows는 `ursoTTS-1.0.0-windows-setup.exe`입니다. 파일 이름의 버전 번호는 릴리스마다 바뀝니다.
+Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을 일반 설치 파일로도 제공합니다. [최신 릴리스](https://github.com/ursomics/ursotts/releases/latest)에서 내 컴퓨터에 맞는 파일을 받으세요:
 
-- **처음 열 때:** 설치 파일이 아직 유료 인증서로 서명되지 않아, 처음 한 번 직접 허용해야 합니다(아래 단계별 안내).
+| 컴퓨터 | 파일 | 설치 |
+|---|---|---|
+| Apple Silicon Mac (M1 이후) | `ursoTTS-1.1.0-mac-arm64.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
+| Intel 프로세서 Mac | `ursoTTS-1.1.0-mac-intel.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
+| Windows 10/11 (64비트) | `ursoTTS-1.1.0-windows-setup.exe` | 실행한 뒤 안내에 따라 설치 |
+| Linux (64비트) | `ursoTTS-1.1.0-linux-x86_64.AppImage` | 실행을 허용한 뒤 더블클릭(아래 참고) |
+
+내 Mac이 어느 쪽인지 모르겠다면  → **이 Mac에 관하여**를 고르세요. *칩: Apple M…*이면 Apple Silicon, *프로세서: Intel…*이면 Intel입니다. 파일 이름의 버전 번호는 릴리스마다 바뀝니다.
+
 - **내 파일:** 설치한 앱은 홈 폴더의 **`ursoTTS`** 폴더에서 작업합니다. 처음 실행할 때 기본 설정과 예제 대본과 함께 만들어집니다. 목소리는 **● Record a voice sample…**로 녹음하거나 **+ Add voice file…**로 추가하고, 결과는 `output/`에 저장됩니다.
 - **목소리 모델:** 첫 내레이션을 만들 때 한 번 내려받습니다(몇 GB, 인터넷 필요).
+- **속도:** Apple Silicon Mac은 그래픽 칩을 씁니다. Intel Mac, Windows, Linux의 설치 앱은 CPU를 쓰므로 긴 대본은 시간이 더 걸립니다.
 - **Claude Code 화면:** 설치한 앱에서는 앱 코드가 설치 파일 안에 봉인되어 있어 Ask 모드만 됩니다. 앱을 바꾸려면 소스 버전을 쓰세요.
 - **MP3 내보내기**는 ffmpeg를 따로 설치하지 않아도 됩니다. 함께 들어 있습니다.
 
-**Mac에서 처음 열 때.** macOS는 아직 확인되지 않은 개발자의 앱을 막습니다. 한 번만 허용하면 됩니다:
+**Mac에서 처음 열 때.** Mac 앱은 Apple의 서명과 공증(notarization)을 받았으므로 더블클릭하면 바로 열립니다. 처음에 *"ursoTTS"은(는) 인터넷에서 다운로드한 앱입니다. 열겠습니까?*라고 물으면 **열기**를 누르세요.
+
+아직 서명되지 않았던 1.0.0 버전을 쓴다면, 처음 열 때 macOS가 막으므로 한 번만 허용하면 됩니다:
 
 1. 응용 프로그램에서 **ursoTTS**를 엽니다. 앱을 확인할 수 없다는 메시지가 나오면 **완료**를 누릅니다.
 2. **시스템 설정 → 개인정보 보호 및 보안**을 열고 아래쪽 **보안** 항목으로 내려갑니다.
@@ -656,23 +678,40 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 **Windows에서 처음 열 때.** 처음에는 Microsoft Defender SmartScreen이 설치 파일 실행을 막을 수 있습니다:
 
 1. *Windows의 PC 보호* 창에서 **추가 정보**를 누릅니다.
-2. 앱 이름이 **ursoTTS-1.0.0-windows-setup.exe**인지 확인한 뒤 **실행**을 누르고 설치 안내를 따릅니다.
+2. 앱 이름이 **ursoTTS-1.1.0-windows-setup.exe**인지 확인한 뒤 **실행**을 누르고 설치 안내를 따릅니다.
 
 <p><img src="images/install-win-01-more-info.png" width="49%" alt="SmartScreen: 추가 정보 누르기"> <img src="images/install-win-02-run-anyway.png" width="49%" alt="SmartScreen: 실행"></p>
 
+**Linux에서 처음 열 때.** AppImage는 앱 전체가 파일 하나에 들어 있는 형식이라, 시스템에 따로 설치하지 않습니다.
+
+1. 파일 실행을 허용합니다. 파일을 오른쪽 클릭 → **속성** → **권한** → **프로그램으로 실행 허용**을 켭니다. 또는 파일이 있는 폴더의 터미널에서:
+
+   ```bash
+   chmod +x ursoTTS-*.AppImage
+   ```
+
+2. 더블클릭하거나 터미널에서 실행합니다:
+
+   ```bash
+   ./ursoTTS-1.1.0-linux-x86_64.AppImage
+   ```
+
+3. 실행되지 않고 **FUSE**가 언급되면 한 번 설치하세요(Ubuntu, Debian): `sudo apt install libfuse2`.
+4. 앱에서 목소리를 녹음하려면 PortAudio를 한 번 설치하세요: `sudo apt install libportaudio2` (Fedora: `sudo dnf install portaudio`).
+
 이 과정은 처음 한 번만 하면 됩니다. 그다음부터는 다른 앱처럼 바로 열립니다.
 
-<p><img src="images/app-installed.png" width="68%" alt="처음 실행한 설치 앱 (~/ursoTTS에서 작업)"> <img src="images/app-about.png" width="29%" alt="Help → About ursoTTS"></p>
+<img src="images/app-about.png" width="300" alt="Help → About ursoTTS">
 
 처음 실행하면 목소리 목록이 비어 있습니다. **● Record a voice sample…**로 샘플을 녹음하거나(처음 한 번 macOS가 마이크 사용 권한을 묻습니다) **+ Add voice file…**로 파일을 추가하세요. **Help → About ursoTTS**에서 버전을 볼 수 있습니다.
 
 ### 7.3 Claude Code로 앱 바꾸기
 
-![데스크톱 앱의 Claude Code 화면](images/app-claude.png)
+![데스크톱 앱의 Claude Code 페이지](images/app-claude.png)
 
-**Claude Code** 화면(터미널 아이콘)에서는 "사이드바를 340 px로 넓혀 줘", "Speed 슬라이더를 추가해 줘"처럼 말로 요청해 앱 자체를 바꿀 수 있습니다. VS Code에서 쓰는 것과 같은 Claude 로그인으로 Claude Code 명령줄(`claude`)을 실행합니다.
+사이드바 TOOLS(도구)의 **Claude Code** 페이지에서는 "사이드바를 340 px로 넓혀 줘", "Speed 슬라이더를 추가해 줘"처럼 말로 요청해 앱 자체를 바꿀 수 있습니다. VS Code에서 쓰는 것과 같은 Claude 로그인으로 Claude Code 명령줄(`claude`)을 실행합니다.
 
-1. 모드를 고릅니다: **Ask**(설명만, 아무것도 바꾸지 않음) 또는 **Edit the app**.
+1. 모드를 고릅니다: **Ask (no changes)**(질문, 아무것도 바꾸지 않음) 또는 **Edit the app**(앱 수정).
 2. 요청을 입력하거나 **Ideas**에서 하나를 고른 뒤 **Send to Claude**(**⌘↵**)를 누릅니다. Claude가 무엇을 읽고 고치는지 기록에 보입니다.
 3. **⟳ Restart app**을 누르면 바뀐 모습이 보입니다.
 4. 마음에 들지 않으면 **↶ Undo last change**를 누르세요. 앱은 고치기 전마다 자기 파일을 백업하고(최근 다섯 개를 `.cache/claude_undo/`에 보관), 다시 시작하면 되돌아갑니다.
@@ -724,7 +763,7 @@ ursotts check
 설정이 잘 되어 있으면 이렇게 나옵니다:
 
 ```
-ursotts 1.0.0
+ursotts 1.1.0
 engine: chatterbox
 torch 2.6.0 | best device: mps
 chatterbox: installed
@@ -825,7 +864,7 @@ ursotts ui
 
 ### 8.9 Windows와 서버
 
-- **Windows:** 웹 UI, 데스크톱 앱, 터미널 명령어 모두 작동합니다. NVIDIA GPU가 가장 빠릅니다. ffmpeg는 `winget install ffmpeg`로 설치하고, 환경은 `.venv\Scripts\activate`로 켭니다. 데스크톱 앱은 Windows 내장 플레이어로 WAV를 재생하므로 ■ Stop도 작동합니다. Windows 설치 파일도 있습니다 ([7.2](#72-python-없이-설치하기-dmg--exe) 참고).
+- **Windows:** 웹 UI, 데스크톱 앱, 터미널 명령어 모두 작동합니다. NVIDIA GPU가 가장 빠릅니다. ffmpeg는 `winget install ffmpeg`로 설치하고, 환경은 `.venv\Scripts\activate`로 켭니다. 데스크톱 앱은 Windows 내장 플레이어로 WAV를 재생하므로 ■ Stop도 작동합니다. Windows 설치 파일도 있습니다 ([7.2](#72-python-없이-설치하기-mac-windows-linux) 참고).
 - **AWS EC2:** `ursotts batch`나 웹 UI를 쓰세요. 데스크톱 앱은 화면이 필요해서 EC2에서는 실행되지 않습니다. 웹 UI는 SSH 터널(`ssh -L 7860:localhost:7860 you@your-ec2-host`)로 연결한 뒤 내 컴퓨터에서 http://localhost:7860 을 엽니다. `--share`를 쓰거나 7860 포트를 인터넷에 열지 마세요.
 - **S3:** ursoTTS는 일반 폴더를 쓰므로 `aws s3 sync`로 파일을 내려받고 올립니다:
 
@@ -1055,6 +1094,6 @@ Claude Code에게 문제를 말로 설명하면 잘 됩니다:
 ---
 
 <p align="center">
-  <img src="brand/avatar_160.png" width="64" alt="ursoTTS 로고"><br>
+  <img src="brand/avatar_160.png" width="64" alt="ursoTTS U-bear"><br>
   <sub>ursoTTS · © 2026 Ursus (@ursomics)</sub>
 </p>

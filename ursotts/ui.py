@@ -43,7 +43,7 @@ def _data_uri(path: Path) -> str:
 
 
 def _logo_data_uri() -> str:
-    """The small logo mark used in the footer."""
+    """The small U-bear mark used in the footer."""
     return _data_uri(WEB / "mark_96.png")
 
 
@@ -53,8 +53,11 @@ OWN_VOICE = "Record or upload a new sample"
 
 HEADER = f"""
 <div class="urso-head">
-  <img class="urso-header urso-on-light" src="{_data_uri(WEB / 'header_logo_on-light_480x120.png')}" alt="ursoTTS™: voice cloning text-to-speech">
-  <img class="urso-header urso-on-dark" src="{_data_uri(WEB / 'header_logo_on-dark_480x120.png')}" alt="ursoTTS™: voice cloning text-to-speech">
+  <img class="urso-header" src="{_data_uri(WEB / 'mark_192.png')}" alt="ursoTTS U-bear mark">
+  <div>
+    <div class="urso-mark"><span class="urso-a">urso</span><span class="urso-b">TTS</span><sup class="urso-tm">™</sup></div>
+    <div class="urso-tag">VOICE CLONING · TEXT-TO-SPEECH</div>
+  </div>
 </div>
 """
 
@@ -64,9 +67,8 @@ html {{ overflow-y: scroll; scrollbar-gutter: stable; }}
 [role=tabpanel] {{ width: 100%; }}
 .urso-head {{ display: flex; align-items: center; gap: 20px; padding: 24px 4px 12px; }}
 .urso-header {{ height: 72px; width: auto; display: block; }}
-.urso-on-dark {{ display: none; }}
-.dark .urso-on-light {{ display: none; }}
-.dark .urso-on-dark {{ display: block; }}
+.dark .urso-a {{ color: #F6EFE6; }}
+.urso-tm {{ font-family: Poppins, system-ui, sans-serif; font-size: 0.9rem; color: {CORAL}; margin-left: 2px; }}
 .urso-mark {{ font-family: Poppins, system-ui, sans-serif; font-size: 2.6rem; line-height: 1;
               letter-spacing: -0.01em; }}
 .urso-a {{ font-weight: 700; color: {INK}; }}
@@ -429,7 +431,7 @@ def build_app(cfg: dict) -> gr.Blocks:
         gr.HTML(f"""
 <div class="urso-foot">
   <div>Only clone your own voice, or a voice you have permission to use.</div>
-  <div class="urso-credit">Made with <img src="{_logo_data_uri()}" alt="ursoTTS logo"> by
+  <div class="urso-credit">Made with <img src="{_logo_data_uri()}" alt="ursoTTS bear"> by
     <a href="{GITHUB}" target="_blank" rel="noopener">ursomics@GitHub</a> ·
     <a href="{WEBSITE}" target="_blank" rel="noopener">ursomics.com</a> ·
     <a href="{YOUTUBE}" target="_blank" rel="noopener">@ursomics</a></div>

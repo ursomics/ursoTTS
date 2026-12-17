@@ -1,119 +1,231 @@
-"""Interface language for the desktop app (English or Korean).
+"""Korean interface strings. English text is the key; T() in app.py looks it up."""
 
-English is the source text: `tr("Some text")` returns the key itself in English, and
-also when Korean has no entry for it, so a missing translation never raises and never
-breaks the window. Dynamic text uses str.format placeholders:
-
-    tr("Folder not found:\\n{path}", path=p)
-
-Which language is used (first match wins):
-  1. the choice saved from the View > Language menu (key "ui_lang" in the layout file),
-  2. the URSOTTS_LANG environment variable ("en" or "ko"),
-  3. the language bundled with the installer (ursotts/assets/default_lang.txt),
-  4. English.
-"""
-from __future__ import annotations
-
-import os
-import re
-from pathlib import Path
-
-LANGS_UI = ("en", "ko")
-LANG_NAMES = {"en": "English", "ko": "한국어"}
-DEFAULT_LANG_FILE = Path(__file__).parent / "assets" / "default_lang.txt"
-
-_lang = "en"
-
-
-def _valid(code) -> str | None:
-    code = str(code or "").strip().lower()
-    return code if code in LANGS_UI else None
-
-
-def bundled_default() -> str | None:
-    """The language the installer was built for (a one-word text file), or None."""
-    try:
-        return _valid(DEFAULT_LANG_FILE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
-
-
-def resolve_language(explicit: str | None = None) -> str:
-    """explicit choice > URSOTTS_LANG > bundled default > English."""
-    return (_valid(explicit) or _valid(os.environ.get("URSOTTS_LANG"))
-            or bundled_default() or "en")
-
-
-def set_language(code: str) -> str:
-    global _lang
-    _lang = _valid(code) or "en"
-    return _lang
-
-
-def get_language() -> str:
-    return _lang
-
-
-def _ko() -> dict:
-    from .i18n_ko import KO
-    return KO
-
-
-def tr(s: str, **fmt) -> str:
-    """Translate `s` (an English key). Never raises; unknown keys come back unchanged."""
-    out = s
-    if _lang == "ko":
-        out = _ko().get(s, s)
-    if fmt:
-        try:
-            out = out.format(**fmt)
-        except (KeyError, IndexError, ValueError):
-            try:
-                out = s.format(**fmt)
-            except (KeyError, IndexError, ValueError):
-                out = s
-    return out
-
-
-def both(s: str, **fmt) -> str:
-    """English text and its Korean text on two lines (for a dialog that must be
-    understood in either language, such as the language switch)."""
-    en = s.format(**fmt) if fmt else s
-    ko = _ko().get(s, s)
-    ko = ko.format(**fmt) if fmt else ko
-    return en if en == ko else f"{en}\n{ko}"
-
-
-def tr_line(line: str) -> str:
-    """Translate one line of program output (progress and error messages whose text
-    comes from the engine or the pipeline). Exact keys first, then the patterns in
-    i18n_ko.PATTERNS. Anything unrecognised is returned unchanged."""
-    if _lang != "ko" or not line.strip():
-        return line
-    ko = _ko()
-    if line in ko:
-        return ko[line]
-    from .i18n_ko import PATTERNS
-    for rx, template in PATTERNS:
-        m = rx.fullmatch(line)
-        if m:
-            try:
-                values = {k: (tr_line(v) if k == "err" else v) for k, v in m.groupdict().items()}
-                return template.format(**values)
-            except (KeyError, IndexError, ValueError):
-                return line
-    return line
-
-
-def tr_exc(e: BaseException) -> str:
-    """The message of an exception for the user. UserError carries its English key and
-    values (see shared.UserError), so it translates exactly; others go through tr_line."""
-    key = getattr(e, "key", None)
-    if key:
-        return tr(key, **getattr(e, "fmt", {}))
-    return tr_line(str(e))
-
-
-def placeholders(s: str) -> set[str]:
-    """Names of the {placeholders} in a format string (used by scripts/check_i18n.py)."""
-    return set(re.findall(r"\{(\w*)(?:[!:][^}]*)?\}", s))
+KO = {
+    'Record a voice sample': '음성 샘플 녹음',
+    "Press Record when you're ready.": '준비되면 녹음을 누르세요.',
+    '● Record': '● 녹음',
+    '■ Stop': '■ 정지',
+    "Recording… press Stop when you're done (it stops by itself at 30 s).": '녹음 중… 끝나면 정지를 누르세요(30초가 되면 자동으로 멈춥니다).',
+    '● Record again': '● 다시 녹음',
+    'Text size': '글자 크기',
+    'Theme': '테마',
+    'Interface language: English or Korean': '화면 언어: 영어 또는 한국어',
+    'Output': '출력',
+    'Clear': '지우기',
+    '&File': '파일(&F)',
+    'Open script…': '스크립트 열기…',
+    'Save script': '스크립트 저장',
+    'Save script as…': '다른 이름으로 스크립트 저장…',
+    'Show output folder': '출력 폴더 보기',
+    'Open config.yaml': 'config.yaml 열기',
+    'Quit': '종료',
+    '&Run': '실행(&R)',
+    'Run this page': '이 페이지 실행',
+    'Stop playback': '재생 정지',
+    '&View': '보기(&V)',
+    'Show or hide the Output log': '출력 로그 보이기/숨기기',
+    'Appearance': '화면 모드',
+    'Language': '언어',
+    'Switch EN ⇄ KO': 'EN ⇄ KO 전환',
+    'Bigger text': '글자 크게',
+    'Smaller text': '글자 작게',
+    'Default text size': '기본 글자 크기',
+    '&Help': '도움말(&H)',
+    'User manual': '사용자 설명서',
+    'About ursoTTS': 'ursoTTS 정보',
+    'Speak': '말하기',
+    'Write or paste a script, pick the voices, and make the narration (WAV, MP3 for YouTube, and SRT subtitles).': '스크립트를 쓰거나 붙여 넣고, 목소리를 고른 뒤 내레이션을 만드세요(WAV, YouTube용 MP3, SRT 자막).',
+    'Script': '스크립트',
+    'Lines starting with # are notes. [pause 1.5] adds a pause in seconds; a blank line is a pause between paragraphs. @lang en / ko fixes the language.': '#으로 시작하는 줄은 메모입니다. [pause 1.5]는 초 단위로 쉼을 넣고, 빈 줄은 문단 사이의 쉼입니다. @lang en / ko는 언어를 고정합니다.',
+    'Play when done': '끝나면 재생',
+    'Voice and language': '목소리와 언어',
+    'Auto reads each sentence in its own language. Each language can use its own recording of your voice.': '자동은 문장마다 그 언어로 읽습니다. 언어별로 다른 음성 녹음을 쓸 수 있습니다.',
+    'Speaking style': '말하기 스타일',
+    'Small changes go a long way. The same seed gives the same take.': '조금만 바꿔도 차이가 큽니다. 같은 시드는 같은 결과를 냅니다.',
+    'Output files': '출력 파일',
+    'Saved in output/app/. Double-click a file to play it.': 'output/app/에 저장됩니다. 파일을 더블클릭하면 재생합니다.',
+    'Choose a voice sample (10–30 s of clear speech)': '음성 샘플 선택(또렷한 말소리 10–30초)',
+    'Open a script': '스크립트 열기',
+    'Save script as': '다른 이름으로 스크립트 저장',
+    'Unsaved changes': '저장하지 않은 변경 사항',
+    'Pronunciation': '발음',
+    'Hear several spellings of a word in your voice, then keep the best one. Every later narration reads the word that way.': '한 단어의 여러 표기를 내 목소리로 들어 보고 가장 좋은 것을 저장하세요. 이후 모든 내레이션이 그 단어를 그렇게 읽습니다.',
+    'Word': '단어',
+    'A gene, an abbreviation or any word the voice reads wrong.': '유전자 이름, 약어 등 잘못 읽히는 단어.',
+    'Versions to compare': '비교할 표기',
+    'One spelling per line. Listen to all plays each version in order.': '한 줄에 표기 하나. 모두 듣기를 누르면 순서대로 재생합니다.',
+    'Keep the best one': '가장 좋은 것 저장',
+    'Choose a version above, add a note on how it sounds if you like, and save it to pronunciations.yaml.': '위에서 표기를 고르고, 원하면 어떻게 들리는지 메모를 덧붙여 pronunciations.yaml에 저장하세요.',
+    'Sounds like (optional): NAN as in man, og as in dog': '발음 메모(선택): NAN은 man처럼, og는 dog처럼',
+    '<b>Tips</b><br>Letters: each capital followed by a dot (R.N.A.).<br>Word-like sounds: syllables joined by dots (NAN.og).<br>Genes with a vowel 2nd letter: try the word form first.<br>Korean: write the Hangul reading (피디엘원).': '<b>팁</b><br>알파벳: 대문자마다 점(R.N.A.).<br>단어처럼 읽는 소리: 음절을 점으로 연결(NAN.og).<br>두 번째 글자가 모음인 유전자: 먼저 단어 형태로 시도.<br>한국어: 한글 발음으로 적기(피디엘원).',
+    'Generating versions…': '표기별 음성 생성 중…',
+    'Batch': '일괄 처리',
+    "Make narration for every script in a folder. Scripts whose text and settings haven't changed are skipped.": '폴더의 모든 스크립트로 내레이션을 만듭니다. 내용과 설정이 바뀌지 않은 스크립트는 건너뜁니다.',
+    'Folders': '폴더',
+    'To make a new folder, use the New Folder button in the folder dialog.': '새 폴더는 폴더 선택 창의 새 폴더 버튼으로 만드세요.',
+    'Render everything again': '모두 다시 만들기',
+    'Scripts': '스크립트 목록',
+    'Double-click a finished script to play it.': '완성된 스크립트를 더블클릭하면 재생합니다.',
+    'Choose the scripts folder': '스크립트 폴더 선택',
+    'Choose or create the output folder': '출력 폴더 선택 또는 만들기',
+    'Claude Code': 'Claude Code',
+    'Ask Claude Code to explain this app or change how it looks and works, in plain words.': 'Claude Code에게 이 앱을 설명하거나 모양과 동작을 바꿔 달라고 쉬운 말로 요청하세요.',
+    'Your request': '요청',
+    'Ask (no changes)': '질문(변경 없음)',
+    'Edit the app': '앱 수정',
+    'Continue the conversation': '대화 이어 가기',
+    'For example: Make the Generate button bigger': '예: 생성 버튼을 더 크게 만들어 줘',
+    'Conversation': '대화',
+    'After a change': '변경 후',
+    'A backup is saved before every edit; Undo restores it.': '수정할 때마다 먼저 백업을 저장하며, 되돌리기로 복원합니다.',
+    'Ideas': '아이디어',
+    'Make the sidebar wider': '사이드바를 더 넓게',
+    'Add a Speed slider': '속도 슬라이더 추가',
+    "Show each output file's length": '출력 파일마다 길이 표시',
+    'Make the script editor font bigger': '스크립트 편집기 글꼴 크게',
+    'Claude Code is working…': 'Claude Code 작업 중…',
+    'add your voice sample first': '먼저 음성 샘플을 추가하세요',
+    'Generating narration…': '내레이션 생성 중…',
+    'voice model ready': '음성 모델 준비됨',
+    'voice model loads on first run': '음성 모델은 처음 실행할 때 불러옵니다',
+    'Open it from Applications in your home folder, or drag it to the Dock.': '홈 폴더의 응용 프로그램에서 열거나 Dock으로 끌어다 놓으세요.',
+    'Double-click it to open ursoTTS without a terminal.': '더블클릭하면 터미널 없이 ursoTTS가 열립니다.',
+    'Launcher created': '실행 아이콘을 만들었습니다',
+    'Speak naturally for 10–30 seconds, in the style of your videos.': '영상에서처럼 10–30초 동안 자연스럽게 말하세요.',
+    'A quiet room, one speaker, a steady distance from the microphone.': '조용한 방에서 한 사람만, 마이크와 일정한 거리를 유지하세요.',
+    'Press Play to listen, then Save to my voices.': '재생으로 들어 본 뒤 내 목소리에 저장을 누르세요.',
+    'Record a sample first.': '먼저 샘플을 녹음하세요.',
+    'The voice model loads the first time you generate; later runs are quick.': '음성 모델은 처음 생성할 때 불러오며, 그 뒤로는 빠릅니다.',
+    'NARRATION': '내레이션',
+    'TOOLS': '도구',
+    'TEXT SIZE': '글자 크기',
+    'THEME': '테마',
+    'LANGUAGE': '언어',
+    'Create launcher…': '실행 아이콘 만들기…',
+    'Generate narration': '내레이션 생성',
+    'English voice': '영어 목소리',
+    'Korean voice': '한국어 목소리',
+    'Seed': '시드',
+    'English': '영어',
+    'Korean': '한국어',
+    'Word or abbreviation': '단어 또는 약어',
+    'Test sentence ({word} is replaced by each spelling)': '테스트 문장({word}는 각 표기로 바뀜)',
+    'Listen to all': '모두 듣기',
+    'Type a word first, for example DNA or NANOG.': '먼저 단어를 입력하세요. 예: DNA, NANOG',
+    'Add at least one spelling, or click Suggest spellings.': '표기를 하나 이상 추가하거나 표기 추천을 누르세요.',
+    'Listen to the versions and choose the best one first.': '먼저 표기들을 듣고 가장 좋은 것을 고르세요.',
+    'Render all scripts': '모든 스크립트 만들기',
+    'Status': '상태',
+    'Length': '길이',
+    'Choose a scripts folder.': '스크립트 폴더를 선택하세요.',
+    'Send to Claude': 'Claude에게 보내기',
+    "In the installed app, Claude can explain things but can't edit the app itself. To change the app, use the source version and its Edit mode, or Claude Code in VS Code.": '설치된 앱에서는 Claude가 설명은 할 수 있지만 앱 자체를 수정할 수는 없습니다. 앱을 바꾸려면 소스 버전의 수정 모드나 VS Code의 Claude Code를 사용하세요.',
+    "Type what you'd like to change, or pick one of the ideas.": '바꾸고 싶은 내용을 입력하거나 아이디어 중 하나를 고르세요.',
+    "The Claude Code command line isn't installed.\n\nCopy the request so you can paste it into Claude Code in VS Code?": 'Claude Code 명령줄 도구가 설치되어 있지 않습니다.\n\n요청을 복사해서 VS Code의 Claude Code에 붙여 넣을까요?',
+    'Claude is still working on the previous request.': 'Claude가 아직 이전 요청을 처리하고 있습니다.',
+    'Could not start Claude Code:': 'Claude Code를 시작할 수 없습니다:',
+    'Undo': '되돌리기',
+    "There's no saved version to go back to yet.": '아직 되돌릴 저장 버전이 없습니다.',
+    'Undo last change': '마지막 변경 되돌리기',
+    'Please wait until the current task has finished, then switch the language.': '현재 작업이 끝난 뒤 언어를 바꿔 주세요.',
+    'Type or paste some text first.': '먼저 텍스트를 입력하거나 붙여 넣으세요.',
+    'No voice found. Use “+ Add voice file…” to add a WAV or MP3 sample.': '목소리가 없습니다. “+ 음성 파일 추가…”로 WAV 또는 MP3 샘플을 추가하세요.',
+    'Please wait: another task is still running.': '잠시 기다려 주세요. 다른 작업이 아직 실행 중입니다.',
+    'Created launcher:': '실행 아이콘을 만들었습니다:',
+    'Created:': '만듦:',
+    '▶ Play': '▶ 재생',
+    'Keep as': '저장 이름',
+    'Save to my voices': '내 목소리에 저장',
+    'Voice cloning · text-to-speech': '음성 복제 · 텍스트 음성 변환',
+    '☀︎ Light': '☀︎ 라이트',
+    'Auto': '자동',
+    '☾ Dark': '☾ 다크',
+    'Open…': '열기…',
+    'Save': '저장',
+    'Save as…': '다른 이름으로 저장…',
+    '● Record a voice sample…': '● 음성 샘플 녹음…',
+    '+ Add voice file…': '+ 음성 파일 추가…',
+    '↻ Refresh list': '↻ 목록 새로 고침',
+    'Show in folder': '폴더에서 보기',
+    'Voice sample': '음성 샘플',
+    'All files': '모든 파일',
+    'Save changes to {name} before closing it?': '닫기 전에 {name}의 변경 사항을 저장할까요?',
+    'Suggest spellings': '표기 추천',
+    'Save to pronunciation rules': '발음 규칙에 저장',
+    'Scripts folder': '스크립트 폴더',
+    'Output folder': '출력 폴더',
+    'Choose…': '선택…',
+    'Show': '보기',
+    '{n} script(s) in {folder} · {todo} to render': '{folder}에 스크립트 {n}개 · 만들 것 {todo}개',
+    'Folder not found:': '폴더를 찾을 수 없습니다:',
+    'waiting…': '대기 중…',
+    'Rendering {n} script(s)…': '스크립트 {n}개 만드는 중…',
+    'error (see Output)': '오류(출력 참고)',
+    'done': '완료',
+    '⟳ Restart app': '⟳ 앱 다시 시작',
+    '↶ Undo last change': '↶ 마지막 변경 되돌리기',
+    'Open in VS Code': 'VS Code에서 열기',
+    'Copy request for VS Code': 'VS Code용 요청 복사',
+    'Uses the Claude Code command line with the same Claude login as VS Code. Edits are limited to reading and editing files; a backup is saved first, so Undo restores the previous version.': 'VS Code와 같은 Claude 로그인으로 Claude Code 명령줄 도구를 사용합니다. 수정은 파일 읽기와 편집으로만 제한되며, 먼저 백업을 저장하므로 되돌리기로 이전 버전을 복원할 수 있습니다.',
+    "The Claude Code command line (claude) isn't installed. Install it from code.claude.com/docs/en/setup, or use “Copy request for VS Code” and paste the request into the Claude panel in VS Code.": 'Claude Code 명령줄 도구(claude)가 설치되어 있지 않습니다. code.claude.com/docs/en/setup에서 설치하거나, “VS Code용 요청 복사”를 눌러 VS Code의 Claude 패널에 붙여 넣으세요.',
+    'You (edit): ': '나(수정): ',
+    'You (ask): ': '나(질문): ',
+    'restored the previous version; click “⟳ Restart app”': '이전 버전을 복원했습니다. “⟳ 앱 다시 시작”을 누르세요',
+    "VS Code wasn't found. Open the project folder in VS Code yourself.": 'VS Code를 찾을 수 없습니다. 프로젝트 폴더를 VS Code에서 직접 여세요.',
+    'copied: paste it into the Claude panel in VS Code': '복사됨: VS Code의 Claude 패널에 붙여 넣으세요',
+    '{n} file(s) made this session': '이번 세션에서 만든 파일 {n}개',
+    'unsaved changes in {name}': '{name}에 저장하지 않은 변경 사항',
+    '{n} scripts · {todo} to render': '스크립트 {n}개 · 만들 것 {todo}개',
+    'Text size {size} pt': '글자 크기 {size}pt',
+    'MIT license (code)': 'MIT 라이선스(코드)',
+    'Close': '닫기',
+    'Create launcher': '실행 아이콘 만들기',
+    'ursoTTS is still working': 'ursoTTS가 아직 작업 중입니다',
+    'Narration is still being made. Quit anyway and stop it?': '아직 내레이션을 만들고 있습니다. 중지하고 종료할까요?',
+    'Could not start recording:': '녹음을 시작할 수 없습니다:',
+    'That was only {secs} s. Record at least {min} s (10–30 s is best).': '{secs}초밖에 되지 않습니다. 최소 {min}초 이상 녹음하세요(10–30초가 가장 좋습니다).',
+    'Very quiet: move closer to the microphone and record again.': '소리가 너무 작습니다. 마이크에 더 가까이 가서 다시 녹음하세요.',
+    'ursoTTS {version} desktop app. Project folder: {folder}': 'ursoTTS {version} 데스크톱 앱. 프로젝트 폴더: {folder}',
+    'Check that a microphone is connected and that ursoTTS (or Terminal) may use it: System Settings → Privacy & Security → Microphone. You can also record in the web UI, or use “+ Add voice file…” with a recording you made elsewhere.': '마이크가 연결되어 있는지, ursoTTS(또는 터미널)에 사용 권한이 있는지 확인하세요: 시스템 설정 → 개인정보 보호 및 보안 → 마이크. 웹 UI에서 녹음하거나, 다른 곳에서 녹음한 파일을 “+ 음성 파일 추가…”로 추가해도 됩니다.',
+    'Saved voice {name} (mono 24 kHz, silence trimmed).': '목소리 {name}을(를) 저장했습니다(모노 24 kHz, 무음 제거).',
+    'Saved {path}': '{path} 저장함',
+    'Saved {term} → {choice} (the voice reads “{say}”). Scripts that use it are made again on the next batch.': '{term} → {choice} 저장함(“{say}”로 읽습니다). 이 단어를 쓰는 스크립트는 다음 일괄 처리 때 다시 만들어집니다.',
+    'will render': '만들 예정',
+    'up to date': '최신',
+    'Voice sample not found:': '음성 샘플을 찾을 수 없습니다:',
+    'Rendered {ok} of {n} scripts. Files are in {folder}/.': '스크립트 {n}개 중 {ok}개를 만들었습니다. 파일은 {folder}/에 있습니다.',
+    'stopped': '중지됨',
+    'Restore the app files saved before the last Claude edit ({name})? Then restart the app.': '마지막 Claude 수정 전에 저장한 앱 파일({name})을 복원할까요? 복원 후 앱을 다시 시작하세요.',
+    'Undo: restored app files from {name}': '되돌리기: {name}에서 앱 파일을 복원했습니다',
+    'Voice cloning text-to-speech · version {v}': '음성 복제 텍스트 음성 변환 · 버전 {v}',
+    'Made {secs} s of audio in {took} s → {folder}/': '{took}초 만에 {secs}초 분량의 오디오를 만들었습니다 → {folder}/',
+    'generating… {tokens} tokens (≈{secs} s of speech)': '생성 중… 토큰 {tokens}개(약 {secs}초 분량)',
+    'engine': '엔진',
+    '(Fedora: sudo dnf install portaudio). Then open ursoTTS again.': '(Fedora: sudo dnf install portaudio). 그다음 ursoTTS를 다시 여세요.',
+    'No microphone is available to ursoTTS.': 'ursoTTS가 사용할 수 있는 마이크가 없습니다.',
+    '{name} already exists. Replace it?': '{name}이(가) 이미 있습니다. 바꿀까요?',
+    'All {n} scripts are up to date. Tick “Render everything again” to make them again.': '스크립트 {n}개가 모두 최신입니다. 다시 만들려면 “모두 다시 만들기”를 체크하세요.',
+    'Click “⟳ Restart app” to see the change, or “↶ Undo last change” to go back.': '변경 사항을 보려면 “⟳ 앱 다시 시작”을, 되돌리려면 “↶ 마지막 변경 되돌리기”를 누르세요.',
+    'no files were changed': '바뀐 파일이 없습니다',
+    '{speed} tokens/s': '초당 {speed} 토큰',
+    'Recording needs the PortAudio library. Install it once in a terminal:': '녹음하려면 PortAudio 라이브러리가 필요합니다. 터미널에서 한 번 설치하세요:',
+    'Could not save {path}:': '{path}을(를) 저장할 수 없습니다:',
+    'Claude Code reported an error:': 'Claude Code에서 오류가 발생했습니다:',
+    'Claude Code changed:': 'Claude Code가 바꾼 파일:',
+    'changed:': '바뀐 파일:',
+    'done in {secs} s': '{secs}초 만에 완료',
+    'Script → WAV, MP3 and subtitles': '스크립트 → WAV, MP3, 자막',
+    'Compare spellings by ear': '표기를 귀로 비교',
+    'A whole folder of scripts': '폴더 전체의 스크립트',
+    'Change the app by asking': '요청으로 앱 바꾸기',
+    'Expressiveness': '표현력',
+    'Pacing': '속도',
+    'Variation': '변화',
+    'calm … animated': '차분하게 … 생동감 있게',
+    'slower … faster': '느리게 … 빠르게',
+    'steady … varied': '일정하게 … 다양하게',
+    'Match system': '시스템과 같게',
+    'Light': '라이트',
+    'Dark': '다크',
+    'Auto (English + Korean)': '자동(영어 + 한국어)',
+}

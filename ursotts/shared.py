@@ -1,4 +1,4 @@
-"""Logic shared by the web UI and the desktop app (no Gradio or Tkinter here)."""
+"""Logic shared by the web UI and the desktop app (no Gradio or Qt here)."""
 from __future__ import annotations
 
 import re
@@ -9,15 +9,7 @@ from .text import KO_LETTERS, LETTER_NAMES, number_words
 
 
 class UserError(Exception):
-    """A problem the user can fix; each front end shows it in its own way.
-
-    `message` is the English text and may contain {placeholders} filled from `fmt`;
-    str(error) is the finished English sentence. The desktop app translates
-    (message, fmt) through i18n.tr_exc."""
-
-    def __init__(self, message: str, **fmt):
-        super().__init__(message.format(**fmt) if fmt else message)
-        self.key, self.fmt = message, fmt
+    """A problem the user can fix; each front end shows it in its own way."""
 
 
 LANGS = {"Auto (English + Korean)": "auto", "English": "en", "Korean": "ko"}
@@ -72,7 +64,7 @@ def prepare_sample(path: str, out_dir: Path) -> str:
     out_dir.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256(src.read_bytes()).hexdigest()[:12]
     dst = out_dir / f"sample_{digest}_v2.wav"
-    if not dst.exists():
+    if not dst.exists() or dst.stat().st_size == 0:      # an empty file is a conversion that was cut off
         ff = audio.find_ffmpeg()
         if ff:
             try:
@@ -82,7 +74,7 @@ def prepare_sample(path: str, out_dir: Path) -> str:
                          "areverse,loudnorm=I=-20:TP=-2")
                 subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(src), "-af", clean,
                                 "-ac", "1", "-ar", "24000", "-t", "20", str(dst)],
-                               check=True, timeout=60)
+                               check=True, timeout=60, stdin=subprocess.DEVNULL)   # ffmpeg must not wait for keys
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
                 raise UserError("This audio file could not be converted. Try a WAV or MP3 file.")
         elif src.suffix.lower() in {".wav", ".flac"}:
@@ -92,8 +84,7 @@ def prepare_sample(path: str, out_dir: Path) -> str:
             raise UserError("Install ffmpeg to use this file type, or upload a WAV file.")
     seconds = len(audio.read_wav(dst)[0]) / audio.read_wav(dst)[1]
     if seconds < 3:
-        raise UserError("The sample is only {seconds:.1f} s long. Record 10–30 seconds of speech.",
-                         seconds=seconds)
+        raise UserError(f"The sample is only {seconds:.1f} s long. Record 10–30 seconds of speech.")
     return str(dst)
 
 
@@ -174,46 +165,6 @@ def upsert_pronunciation(path: Path, lang: str, term: str, say: str, like: str =
             last = max((i for i in range(head + 1, end) if lines[i].strip()), default=head)
             lines.insert(last + 1, entry)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
-def read_pronunciations(path: Path) -> dict:
-    """{'en': {term: (say, like)}, 'ko': {...}} from pronunciations.yaml (empty when missing)."""
-    import yaml
-    try:
-        raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
-    except (OSError, yaml.YAMLError):
-        return {"en": {}, "ko": {}}
-    out = {}
-    for lang in ("en", "ko"):
-        rows = {}
-        for term, v in (raw.get(lang) or {}).items():
-            if isinstance(v, dict):
-                rows[str(term)] = (str(v.get("say", "")), str(v.get("like", "") or ""))
-            else:
-                rows[str(term)] = (str(v), "")
-        out[lang] = rows
-    return out
-
-
-def remove_pronunciation(path: Path, lang: str, term: str) -> bool:
-    """Delete one entry from pronunciations.yaml, keeping every comment. True if a line was removed."""
-    path = Path(path)
-    if not path.exists():
-        return False
-    lines = path.read_text(encoding="utf-8").splitlines()
-    head = next((i for i, l in enumerate(lines) if re.match(rf"^{lang}:\s*(#.*)?$", l)), None)
-    if head is None:
-        return False
-    end = head + 1
-    while end < len(lines) and (lines[end].startswith(" ") or not lines[end].strip()):
-        end += 1
-    key_re = re.compile(rf"^\s+[\"']?{re.escape(term)}[\"']?\s*:")
-    hit = next((i for i in range(head + 1, end) if key_re.match(lines[i])), None)
-    if hit is None:
-        return False
-    del lines[hit]
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return True
 
 
 # ursoTTS brand palette (see docs/brand/color_palette.png)

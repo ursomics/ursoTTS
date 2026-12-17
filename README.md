@@ -4,8 +4,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/readme_banner_dark_1600x480.png">
-    <img src="docs/brand/readme_banner_light_1600x480.png" alt="ursoTTS: voice cloning and text-to-speech" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/github_social_preview_1280x640.png">
+    <img src="docs/brand/github_social_preview_1280x640.png" alt="ursoTTS: voice cloning and text-to-speech" width="100%">
   </picture>
 </p>
 
@@ -49,7 +49,7 @@ Cloud voice-cloning services charge per character. That adds up quickly across a
 
 - **Web UI.** Paste text, record or upload a voice sample in the browser, adjust the speaking style with sliders, and download the result.
 - **Batch mode.** Point it at a folder of scripts and get one narration per script.
-- **Bilingual.** It detects English and Korean **per sentence**, so mixed Korean-English scripts work. Each language can use its own voice sample.
+- **Bilingual, in one app.** It detects English and Korean **per sentence**, so mixed Korean-English scripts work, and each language can use its own voice sample. The **Language** menu (web UI and desktop app) chooses how a script is read: **Auto** (English and Korean, sentence by sentence), **English**, or **Korean** (one voice for the whole script, for example a Korean script full of English terms).
 - **Smart re-rendering.** A script is redone only when its text or the settings change, and even then only the changed sentences are generated again. Fixing a typo in a 10-minute script takes seconds.
 - **Subtitles included.** An `.srt` file is timed to the narration and keeps your original spelling (`scRNA-seq`, not the phonetic version).
 - **Smooth abbreviations.** All-caps words like `DNA` or `ATP` are spelled letter by letter, smoothly and naturally (`D.N.A.`). Turn this off with `spell_acronyms: false` in `config.yaml`.
@@ -81,10 +81,12 @@ Get the installer for your computer from the [latest release](https://github.com
 
 | Computer | File | Install |
 |---|---|---|
-| **Mac** (Apple Silicon) | `ursoTTS-1.0.0-mac-arm64.dmg` | Open it and drag **ursoTTS** into **Applications** |
-| **Windows** (64-bit) | `ursoTTS-1.0.0-windows-setup.exe` | Run it and follow the steps |
+| **Mac** (Apple Silicon: M1 and later) | `ursoTTS-1.1.0-mac-arm64.dmg` | Open it and drag **ursoTTS** into **Applications** |
+| **Mac** (Intel) | `ursoTTS-1.1.0-mac-intel.dmg` | Open it and drag **ursoTTS** into **Applications** |
+| **Windows** (64-bit) | `ursoTTS-1.1.0-windows-setup.exe` | Run it and follow the steps |
+| **Linux** (64-bit) | `ursoTTS-1.1.0-linux-x86_64.AppImage` | Make it executable, then double-click it |
 
-- **First open:** the app isn't signed with a paid developer certificate yet, so you confirm it once. Mac: open ursoTTS, then **System Settings → Privacy & Security → Open Anyway**. Windows: in the SmartScreen window, **More info** → **Run anyway**. Both are shown [step by step with screenshots](docs/MANUAL.md#72-install-without-python-dmg--exe).
+- **First open:** the Mac apps are signed and notarized by Apple, so they open like any other app. Windows SmartScreen asks once: **More info** → **Run anyway**. On Linux, allow the file to run first (right-click → **Properties** → **Allow executing file as program**, or `chmod +x ursoTTS-*.AppImage`). All steps are in the [manual, with screenshots](docs/MANUAL.md#72-install-without-python-mac-windows-linux).
 - **First narration** downloads the voice model (a few GB) once, so you need an internet connection the first time.
 - Your files live in a **`ursoTTS`** folder in your home folder: put voice samples in `voices/`, scripts in `scripts/`, and find results in `output/`.
 
@@ -100,10 +102,10 @@ Tested on:
 |---|---|---|
 | macOS (Apple Silicon) | 3.13 | Everything, in real use with the voice model; the installer (.dmg) too |
 | Linux (Ubuntu) | 3.10–3.13 | Automated tests on every update: the commands, web UI and pipeline, with the test engine |
-| Linux (Ubuntu) | 3.12 | The desktop app, the installer build and the launcher, with the test engine |
+| Linux (Ubuntu) | 3.12 | The desktop app (PySide6): every page, themes, text size, EN ⇄ KO switch, recording, Claude Code page, with the test engine |
 | Windows (64-bit) | 3.11 (in the installer) | The installer (.exe): installed and used |
 
-Python 3.10 or newer works. On Linux the voice model itself hasn't been tested yet; reports are welcome.
+Python 3.10 or newer works. On Linux the voice model itself hasn't been tested yet, and the Mac Intel and Linux installers are new in 1.1.0; reports are welcome.
 
 ```bash
 # 1. Get the project: unzip ursotts.zip, or run
@@ -146,13 +148,13 @@ A step-by-step guide to every tab is in the [manual](docs/MANUAL.md#6-using-the-
 
 ### As a desktop app
 
-<p align="center"><img src="docs/images/app-tabs.gif" alt="The ursoTTS desktop app: Speak, Pronunciation, Batch and Claude Code views" width="92%"></p>
+<p align="center"><img src="docs/images/app-tabs.gif" alt="The ursoTTS desktop app: the Speak, Pronunciation, Batch and Claude Code pages, the light theme and the Korean interface" width="92%"></p>
 
 ```bash
 ursotts app
 ```
 
-The same Speak, Pronunciation and Batch features in a native window styled like VS Code Dark: activity bar, resizable sidebar, script editor with line numbers, and an OUTPUT panel with the live log. A built-in **Claude Code** view lets you restyle or extend the app by asking in plain words, with one-click Undo. See the [manual](docs/MANUAL.md#7-using-the-ursotts-desktop-app).
+The same Speak, Pronunciation and Batch features in a native window (built with PySide6/Qt), laid out like the other urso tools: numbered steps in the sidebar with a status line under each, one coral button that runs the open page, cards for the script, voices, speaking style and output files, and the live log underneath. One-click switches at the bottom of the sidebar set the **text size**, the **theme** (Light, Auto or Dark) and the **interface language**: **EN ⇄ 한국어** (or ⌘L) switches every menu and label between English and Korean without losing your work. A built-in **Claude Code** page lets you restyle or extend the app by asking in plain words, with one-click Undo. See the [manual](docs/MANUAL.md#7-using-the-ursotts-desktop-app).
 
 ### From the terminal
 
@@ -251,13 +253,13 @@ MIT © 2026 Ursus (@ursomics). Chatterbox is © Resemble AI, MIT License.
 
 The bundled **Poppins** font is © The Poppins Project Authors, under the SIL Open Font License 1.1 (`ursotts/assets/fonts/OFL.txt`).
 
-The ursoTTS name, logo and bear-mark artwork in `docs/brand/` are © 2026 Ursus (@ursomics) and are not covered by the MIT license.
+The ursoTTS name, U-bear logo, app icons and other artwork in `docs/brand/` and `ursotts/assets/` are © 2026 Ursus (@ursomics) and are not covered by the MIT license.
 
 Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
 
 ---
 
 <p align="center">
-  <img src="docs/brand/avatar_160.png" width="72" alt="ursoTTS logo"><br>
-  <sub>Made with <img src="docs/brand/avatar_160.png" height="18" alt="ursoTTS logo"> by <a href="https://github.com/ursomics">ursomics@GitHub</a> · <a href="https://ursomics.com">ursomics.com</a> · <a href="https://youtube.com/@ursomics">@ursomics</a></sub>
+  <img src="docs/brand/avatar_160.png" width="72" alt="ursoTTS U-bear"><br>
+  <sub>Made with <img src="docs/brand/avatar_160.png" height="18" alt="ursoTTS U-bear"> by <a href="https://github.com/ursomics">ursomics@GitHub</a> · <a href="https://ursomics.com">ursomics.com</a> · <a href="https://youtube.com/@ursomics">@ursomics</a></sub>
 </p>

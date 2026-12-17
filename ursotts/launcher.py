@@ -20,7 +20,7 @@ from pathlib import Path
 
 from . import __version__
 
-ICONS = Path(__file__).parent / "assets" / "tk" / "icons"
+ICONS = Path(__file__).parent / "assets" / "app" / "icons"
 
 
 def _project_icon(project: Path, name: str) -> Path | None:

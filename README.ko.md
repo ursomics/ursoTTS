@@ -4,8 +4,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/readme_banner_dark_1600x480.png">
-    <img src="docs/brand/readme_banner_light_1600x480.png" alt="ursoTTS: 보이스 클로닝과 텍스트 음성 변환" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/github_social_preview_1280x640.png">
+    <img src="docs/brand/github_social_preview_1280x640.png" alt="ursoTTS: 보이스 클로닝과 텍스트 음성 변환" width="100%">
   </picture>
 </p>
 
@@ -49,7 +49,7 @@
 
 - **웹 UI.** 텍스트를 붙여 넣고, 브라우저에서 목소리 샘플을 녹음하거나 올리고, 슬라이더로 말투를 조정한 뒤 결과를 내려받습니다.
 - **일괄(batch) 모드.** 대본 폴더를 지정하면 대본마다 내레이션 하나씩을 만듭니다.
-- **두 언어 지원.** 영어와 한국어를 **문장마다** 감지하므로 한국어·영어가 섞인 대본도 됩니다. 언어마다 다른 목소리 샘플을 쓸 수 있습니다.
+- **하나의 앱으로 두 언어 지원.** 영어와 한국어를 **문장마다** 감지하므로 한국어·영어가 섞인 대본도 되고, 언어마다 다른 목소리 샘플을 쓸 수 있습니다. 웹 UI와 데스크톱 앱의 **Language** 메뉴에서 대본을 읽는 방식을 고릅니다: **Auto**(문장마다 영어·한국어 자동 감지), **English**, **Korean**(대본 전체를 한 목소리로. 예: 영어 용어가 많은 한국어 대본).
 - **필요한 부분만 다시 생성.** 대본이나 설정이 바뀐 경우에만 작업하며, 바뀐 문장만 다시 만듭니다. 10분짜리 대본도 오타가 있는 문장만 몇 초 안에 고칠 수 있습니다.
 - **자막 포함.** 내레이션 타이밍에 맞춘 `.srt` 파일이 함께 나오며, 원래 표기를 그대로 유지합니다(발음용 표기가 아니라 `scRNA-seq`).
 - **매끄러운 약어.** `DNA`, `ATP` 같은 대문자 약어를 글자마다 자연스럽게 읽습니다. 영어는 `D.N.A.`, 한국어는 `디엔에이`. `config.yaml`에서 `spell_acronyms: false`로 끌 수 있습니다.
@@ -81,10 +81,12 @@
 
 | 컴퓨터 | 파일 | 설치 |
 |---|---|---|
-| **Mac** (Apple Silicon) | `ursoTTS-1.0.0-mac-arm64.dmg` | 파일을 열고 **ursoTTS** 아이콘을 **응용 프로그램(Applications)** 폴더로 드래그하세요. |
-| **Windows** (64비트) | `ursoTTS-1.0.0-windows-setup.exe` | 설치 파일을 실행한 뒤 안내에 따라 설치하세요. |
+| **Mac** (Apple Silicon: M1 이후) | `ursoTTS-1.1.0-mac-arm64.dmg` | 파일을 열고 **ursoTTS** 아이콘을 **응용 프로그램(Applications)** 폴더로 드래그하세요. |
+| **Mac** (Intel) | `ursoTTS-1.1.0-mac-intel.dmg` | 파일을 열고 **ursoTTS** 아이콘을 **응용 프로그램(Applications)** 폴더로 드래그하세요. |
+| **Windows** (64비트) | `ursoTTS-1.1.0-windows-setup.exe` | 설치 파일을 실행한 뒤 안내에 따라 설치하세요. |
+| **Linux** (64비트) | `ursoTTS-1.1.0-linux-x86_64.AppImage` | 실행 권한을 준 뒤 더블클릭하세요. |
 
-- **처음 열 때:** 아직 유료 개발자 인증서로 서명되지 않아 처음 한 번 직접 허용해야 합니다. Mac: ursoTTS를 연 뒤 **시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기**. Windows: SmartScreen 창에서 **추가 정보** → **실행**. 두 과정 모두 [스크린샷과 함께 단계별로 안내](docs/MANUAL.ko.md#72-python-없이-설치하기-dmg--exe)합니다.
+- **처음 열 때:** Mac 앱은 Apple의 서명과 공증(notarization)을 받아 다른 앱처럼 바로 열립니다. Windows는 SmartScreen 창에서 한 번 **추가 정보** → **실행**을 누르세요. Linux는 먼저 파일 실행을 허용하세요(오른쪽 클릭 → **속성** → **프로그램으로 실행 허용**, 또는 `chmod +x ursoTTS-*.AppImage`). 모든 과정을 [매뉴얼에 스크린샷과 함께](docs/MANUAL.ko.md#72-python-없이-설치하기-mac-windows-linux) 안내합니다.
 - **첫 내레이션**을 만들 때 목소리 모델(몇 GB)을 한 번 내려받으므로, 처음에는 인터넷 연결이 필요합니다.
 - 내 파일은 홈 폴더의 **`ursoTTS`** 폴더에 있습니다. 목소리 샘플은 `voices/`, 대본은 `scripts/`에 넣고, 결과는 `output/`에서 찾으세요.
 
@@ -100,10 +102,10 @@
 |---|---:|---|
 | macOS (Apple Silicon) | 3.13 | 실제 목소리 모델을 사용해 전체 기능 테스트, 설치 파일(.dmg) 포함 |
 | Linux (Ubuntu) | 3.10–3.13 | 업데이트마다 명령줄, 웹 UI, 생성 과정을 테스트 엔진으로 자동 테스트 |
-| Linux (Ubuntu) | 3.12 | 데스크톱 앱, 설치 파일 빌드, 실행 아이콘을 테스트 엔진으로 확인 |
+| Linux (Ubuntu) | 3.12 | 데스크톱 앱(PySide6)의 모든 페이지, 테마, 글자 크기, EN ⇄ KO 전환, 녹음, Claude Code 페이지를 테스트 엔진으로 확인 |
 | Windows (64비트) | 3.11(설치 파일에 포함) | 설치 파일(.exe)로 설치해 실제 사용 확인 |
 
-Python 3.10 이상이면 됩니다. Linux에서는 목소리 모델 자체를 아직 테스트하지 않았습니다. 사용해 보신 결과를 알려 주시면 반영하겠습니다.
+Python 3.10 이상이면 됩니다. Linux에서는 목소리 모델 자체를 아직 테스트하지 않았고, Mac Intel과 Linux 설치 파일은 1.1.0에서 새로 추가되었습니다. 사용해 보신 결과를 알려 주시면 반영하겠습니다.
 
 ```bash
 # 1. 프로젝트 받기: ursotts.zip을 풀거나, 다음을 실행합니다
@@ -146,13 +148,13 @@ ursotts ui
 
 ### 데스크톱 앱으로
 
-<p align="center"><img src="docs/images/app-tabs.gif" alt="ursoTTS 데스크톱 앱: Speak, Pronunciation, Batch, Claude Code 화면" width="92%"></p>
+<p align="center"><img src="docs/images/app-tabs.gif" alt="ursoTTS 데스크톱 앱: Speak, Pronunciation, Batch, Claude Code 페이지, 라이트 테마, 한국어 화면" width="92%"></p>
 
 ```bash
 ursotts app
 ```
 
-같은 Speak, Pronunciation, Batch 기능을 VS Code Dark 스타일의 일반 창에서 씁니다. 액티비티 바, 크기 조절되는 사이드바, 줄 번호가 있는 대본 편집기, 실시간 기록이 보이는 OUTPUT 패널이 있습니다. 내장된 **Claude Code** 화면에서 말로 요청해 앱의 모양과 기능을 바꿀 수 있고, 한 번에 되돌릴 수도 있습니다. [매뉴얼](docs/MANUAL.ko.md#7-ursotts-데스크톱-앱-쓰기)을 참고하세요.
+같은 Speak, Pronunciation, Batch 기능을 일반 창(PySide6/Qt)에서 씁니다. 다른 urso 도구와 같은 구성입니다. 사이드바에 번호가 붙은 단계와 각 단계의 상태 줄이 있고, 코랄색 버튼 하나로 열린 페이지를 실행하며, 대본·목소리·말하기 스타일·출력 파일이 카드로 정리되어 있고, 아래에 실시간 기록이 보입니다. 사이드바 아래의 스위치로 **글자 크기**, **테마**(Light, Auto, Dark), **화면 언어**를 한 번에 바꿉니다. **EN ⇄ 한국어**(또는 ⌘L)를 누르면 작업 내용은 그대로 두고 모든 메뉴와 이름이 영어와 한국어 사이에서 바뀝니다. 내장된 **Claude Code** 페이지에서 말로 요청해 앱의 모양과 기능을 바꿀 수 있고, 한 번에 되돌릴 수도 있습니다. [매뉴얼](docs/MANUAL.ko.md#7-ursotts-데스크톱-앱-쓰기)을 참고하세요.
 
 ### 터미널에서
 
@@ -255,13 +257,13 @@ MIT © 2026 Ursus (@ursomics). Chatterbox는 © Resemble AI, MIT 라이선스입
 
 함께 들어 있는 **Poppins** 글꼴은 © The Poppins Project Authors이며, SIL Open Font License 1.1을 따릅니다(`ursotts/assets/fonts/OFL.txt`).
 
-`docs/brand/`의 ursoTTS 이름, 로고, 곰 마크 그림은 © 2026 Ursus (@ursomics)이며 MIT 라이선스 대상이 아닙니다.
+`docs/brand/`와 `ursotts/assets/`의 ursoTTS 이름, U-bear 로고, 앱 아이콘과 그 밖의 그림은 © 2026 Ursus (@ursomics)이며 MIT 라이선스 대상이 아닙니다.
 
 이 프로젝트는 Anthropic과 제휴 관계가 없으며, Anthropic의 후원을 받지 않습니다. Claude와 Claude Code는 Anthropic의 상표입니다.
 
 ---
 
 <p align="center">
-  <img src="docs/brand/avatar_160.png" width="72" alt="ursoTTS 로고"><br>
-  <sub>Made with <img src="docs/brand/avatar_160.png" height="18" alt="ursoTTS logo"> by <a href="https://github.com/ursomics">ursomics@GitHub</a> · <a href="https://ursomics.com">ursomics.com</a> · <a href="https://youtube.com/@ursomics">@ursomics</a></sub>
+  <img src="docs/brand/avatar_160.png" width="72" alt="ursoTTS U-bear"><br>
+  <sub>Made with <img src="docs/brand/avatar_160.png" height="18" alt="ursoTTS U-bear"> by <a href="https://github.com/ursomics">ursomics@GitHub</a> · <a href="https://ursomics.com">ursomics.com</a> · <a href="https://youtube.com/@ursomics">@ursomics</a></sub>
 </p>

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="brand/ursotts_logo_360.png" width="180" alt="ursoTTS logo">
+  <img src="brand/ursotts_mark_360.png" width="180" alt="ursoTTS U-bear logo">
 </p>
 
 <h1 align="center">ursoTTS™ manual</h1>
@@ -393,7 +393,7 @@ entries in pronunciations.yaml and config.yaml. Then run pip install -e ".[all]"
 in .venv and `ursotts check`.
 ```
 
-Reinstalling only takes a moment and picks up any new packages a version needs. Then check them in order: `ursotts check` → `ursotts ui` → `ursotts app`. If the desktop app reports that Tkinter is missing, see [chapter 7](#7-using-the-ursotts-desktop-app).
+Reinstalling only takes a moment and picks up any new packages a version needs. Then check them in order: `ursotts check` → `ursotts ui` → `ursotts app`. If the desktop app says PySide6 is missing, reinstall with `pip install -e ".[all]"` (see [chapter 7](#7-using-the-ursotts-desktop-app)).
 
 <sub>[↑ Back to contents](#contents)</sub>
 
@@ -557,13 +557,11 @@ This does exactly what `ursotts batch` does, with the same files and the same sk
 
 ## 7. Using the ursoTTS desktop app
 
-The same features as the web UI in a normal window, styled like VS Code Dark. Use it from your Python setup (`ursotts app`) or install it without Python (see [7.2](#72-install-without-python-dmg--exe)).
+The same features as the web UI in a normal window, built with PySide6 (Qt) and laid out like the other urso tools: a sidebar with the steps on the left, the current page in the middle, and the Output log underneath. Use it from your Python setup (`ursotts app`) or install it without Python (see [7.2](#72-install-without-python-mac-windows-linux)).
 
 ### 7.1 Start the desktop app
 
-![The ursoTTS desktop app in the VS Code Dark style](images/app-speak.png)
-
-Prefer a normal window over a browser tab? The desktop app has the same features, styled like VS Code Dark.
+![The ursoTTS desktop app: the Speak page in the dark theme](images/app-speak.png)
 
 **Start** it from Claude Code:
 
@@ -585,44 +583,66 @@ ursotts app
 
 The first line in this screenshot shows the most common mistake: `ursotts app` gives *command not found* until you go to the project folder and turn on the environment.
 
-Installed it from a `.dmg` or `.exe` (see [7.2](#72-install-without-python-dmg--exe))? Just open **ursoTTS** like any other app.
+Installed it with the installer (see [7.2](#72-install-without-python-mac-windows-linux))? Just open **ursoTTS** like any other app.
 
 | Part | What it does |
 |---|---|
-| **Activity bar** (far left) | Microphone = Speak · Text = Pronunciation · Folder = Batch · Terminal = Claude Code · Gear (bottom) opens `config.yaml`; the selected view is coral |
-| **Sidebar** | Language, voices (with **● Record a voice sample…** and **+ Add voice file…**), speaking style and the list of output files; drag its edge to resize |
-| **Editor** | Your script with line numbers and colors (comments, `@lang`, `[pause]`); **Open…**, **Save as…** and **Generate narration** |
-| **OUTPUT panel** | The live log with timings; **⌘J** shows or hides it |
+| **NARRATION** (sidebar) | The three steps: **1 Speak**, **2 Pronunciation**, **3 Batch**. The open page is coral; a finished step turns green. The gray line under each step says where things stand, for example *2 scripts · 1 to render* or *unsaved changes in intro.txt*. |
+| **Coral button** (under the steps) | Runs the open page: **Generate narration**, **Listen to all** or **Render all scripts** (**⌘↵**) |
+| **TOOLS** (sidebar) | **Claude Code**: change the app by asking (see [7.3](#73-change-the-app-with-claude-code)) |
+| **TEXT SIZE · THEME · LANGUAGE** (bottom of the sidebar) | One-click switches; see below |
+| **Page** (middle) | Cards from top to bottom. Speak: **Script** (editor with line numbers and colors for comments, `@lang` and `[pause]`), **Voice and language**, **Speaking style**, **Output files** |
+| **Output** (bottom) | The live log with timings; drag the handle above it to make it taller, **⌘J** shows or hides it |
 | **Status bar** | Version, engine and whether the voice model is loaded |
 
-<p><img src="images/app-pronunciation.png" width="49%" alt="Desktop app: the Pronunciation view"> <img src="images/app-batch.png" width="49%" alt="Desktop app: the Batch view"></p>
+<p><img src="images/app-pronunciation.png" width="49%" alt="Desktop app: the Pronunciation page"> <img src="images/app-batch.png" width="49%" alt="Desktop app: the Batch page"></p>
 
-Shortcuts: **⌘↵** runs the current view, **⌘1–4** switch views, **⌘O** opens a script, **⌘S** saves it (**⇧⌘S** saves under a new name), **⌘+** / **⌘−** zoom in and out (70–160%), **⌘0** returns to 100%, **⌘K ⌘T** chooses a color theme. In Batch, the folder dialog has a **New Folder** button. The window remembers its size, zoom, panels, last view, script and folders.
+**Switches at the bottom of the sidebar.** Each one applies right away, and the app remembers your choice:
 
-The desktop app uses Tkinter, which comes with Python from python.org. With Homebrew's Python, install it once with `brew install python-tk@3.13` (match your Python version). The web UI keeps working either way.
+<img src="images/app-switches.png" width="280" alt="The TEXT SIZE, THEME and LANGUAGE switches">
 
-**Color themes.** Choose **View → Color Theme** (or press **⌘K** then **⌘T**, as in VS Code): Dark+, Light+, ursoTTS Cream, Monokai, Solarized Dark, Solarized Light or High Contrast. The window restarts in a second with the new colors; your script, folders and layout are kept, and it asks first if there are unsaved changes.
+- **TEXT SIZE:** small, normal or large **A**. For other sizes use **View → Bigger text / Smaller text** (**⌘+** / **⌘−**); **⌘0** returns to the normal size.
+- **THEME:** **☀︎ Light**, **Auto** (follows your computer's light or dark setting) or **☾ Dark**.
+- **LANGUAGE:** **EN** or **한국어** switches every menu, button and hint between English and Korean. **⌘L** (**View → Language → Switch EN ⇄ KO**) flips between the two. Your script, voices, settings and the loaded voice model stay as they are; only the words on screen change. (Wait until a narration has finished before switching.)
+- **Open config.yaml** opens your voice and narration settings in a text editor.
 
-**Saving and closing.** Narration files are saved as soon as they're made (in `output/app/`), and the editor's text is kept for next time. When the script belongs to a file you opened or saved, a **●** in the tab means unsaved changes, and the app asks before closing. It also asks before quitting while narration is still being made.
+<p><img src="images/app-speak-light.png" width="49%" alt="The Speak page in the light theme"> <img src="images/app-korean.png" width="49%" alt="The same page with the interface in Korean"></p>
+
+Shortcuts: **⌘↵** runs the open page, **⌘1–4** switch pages, **⌘O** opens a script, **⌘S** saves it (**⇧⌘S** saves under a new name), **⌘J** shows or hides the Output log, **⌘L** switches EN ⇄ KO, **⌘,** opens `config.yaml`. On Windows and Linux use **Ctrl** instead of **⌘**. In Batch, the folder dialog has a **New Folder** button. The window remembers its size, text size, theme, language, last page, script and folders.
+
+The desktop app is built with **PySide6** (Qt), which `pip install -e ".[all]"` installs for you; it works with any Python 3.10 or newer, including Homebrew's. If you installed only part of ursoTTS, add it with `pip install -e ".[app]"`. On Linux, Qt needs a few system libraries once: `sudo apt install libxcb-cursor0 libxkbcommon-x11-0 libegl1`. The web UI keeps working either way.
+
+**Saving and closing.** Narration files are saved as soon as they're made (in `output/app/`), and the editor's text is kept for next time. When the script belongs to a file you opened or saved, the window title and the Speak step show when there are unsaved changes, and the app asks before closing. It also asks before quitting while narration is still being made.
 
 **Without keeping a terminal open.** `ursotts app` needs its terminal window to stay open. Two ways around that:
 
 - `ursotts app --detach` starts the app in the background; you can close the terminal right away.
 - `ursotts make-launcher` (or **File → Create launcher…** in the app) creates a double-click launcher: **ursoTTS** in your home folder's Applications on a Mac (drag it to the Dock if you like), a Desktop and Start-menu shortcut on Windows, or a menu entry on Linux. Run it once, from inside the project folder.
 
-### 7.2 Install without Python (.dmg / .exe)
+### 7.2 Install without Python (Mac, Windows, Linux)
 
 ![The ursoTTS installer window: drag ursoTTS into Applications](images/install-01-dmg.png)
 
-The desktop app is also available as a normal installer, for people who don't want to use Python or the terminal. Download it from the [latest release](https://github.com/ursomics/ursotts/releases/latest): `ursoTTS-1.0.0-mac-arm64.dmg` for a Mac with Apple Silicon (open it and drag ursoTTS into Applications), or `ursoTTS-1.0.0-windows-setup.exe` for Windows. The version number in the name changes with each release.
+The desktop app is also available as a normal installer, for people who don't want to use Python or the terminal. Download the file for your computer from the [latest release](https://github.com/ursomics/ursotts/releases/latest):
 
-- **First open:** the installers aren't signed with a paid certificate yet, so your computer asks you to confirm once (step by step below).
+| Computer | File | Install |
+|---|---|---|
+| Mac with Apple Silicon (M1 and later) | `ursoTTS-1.1.0-mac-arm64.dmg` | Open it and drag **ursoTTS** into **Applications** |
+| Mac with an Intel processor | `ursoTTS-1.1.0-mac-intel.dmg` | Open it and drag **ursoTTS** into **Applications** |
+| Windows 10/11 (64-bit) | `ursoTTS-1.1.0-windows-setup.exe` | Run it and follow the steps |
+| Linux (64-bit) | `ursoTTS-1.1.0-linux-x86_64.AppImage` | Allow it to run, then double-click it (below) |
+
+Not sure which Mac you have? Choose  → **About This Mac**: *Chip: Apple M…* means Apple Silicon, *Processor: Intel…* means Intel. The version number in the file names changes with each release.
+
 - **Your files:** the installed app works in a **`ursoTTS`** folder in your home folder, created on first launch with the default settings and example scripts. Add your voice with **● Record a voice sample…** or **+ Add voice file…**; results go to `output/`.
 - **Voice model:** downloaded once with your first narration (a few GB, internet needed).
+- **Speed:** Apple Silicon Macs use the graphics chip. Intel Macs, Windows and Linux use the CPU in the installed app, so long scripts take longer.
 - **Claude Code view:** in the installed app it works in Ask mode only, because the app's own code is sealed inside the installer. To change the app, use the source version.
 - **MP3 export** works without installing ffmpeg; a copy is included.
 
-**First open on a Mac.** macOS blocks apps from developers it doesn't know yet. You confirm once:
+**First open on a Mac.** The Mac apps are signed and notarized by Apple, so ursoTTS opens with a normal double-click. The first time, macOS may ask *"ursoTTS" is an app downloaded from the Internet. Are you sure you want to open it?*: click **Open**.
+
+Using version 1.0.0, which wasn't signed yet? Then macOS blocks it the first time and you confirm once:
 
 1. Open **ursoTTS** from Applications. macOS says it can't verify the app; click **Done**.
 2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
@@ -636,23 +656,40 @@ The desktop app is also available as a normal installer, for people who don't wa
 **First open on Windows.** Microsoft Defender SmartScreen may stop the installer the first time:
 
 1. In *Windows protected your PC*, click **More info**.
-2. Check that the app is **ursoTTS-1.0.0-windows-setup.exe**, then click **Run anyway** and follow the installer.
+2. Check that the app is **ursoTTS-1.1.0-windows-setup.exe**, then click **Run anyway** and follow the installer.
 
 <p><img src="images/install-win-01-more-info.png" width="49%" alt="SmartScreen: click More info"> <img src="images/install-win-02-run-anyway.png" width="49%" alt="SmartScreen: Run anyway"></p>
 
+**First open on Linux.** An AppImage is the whole app in one file; nothing is installed system-wide.
+
+1. Allow the file to run: right-click it → **Properties** → **Permissions** → turn on **Allow executing file as program**. Or in a terminal, in the folder with the file:
+
+   ```bash
+   chmod +x ursoTTS-*.AppImage
+   ```
+
+2. Double-click it, or start it from the terminal:
+
+   ```bash
+   ./ursoTTS-1.1.0-linux-x86_64.AppImage
+   ```
+
+3. If it doesn't start and mentions **FUSE**, install it once (Ubuntu and Debian): `sudo apt install libfuse2`.
+4. To record your voice in the app, install PortAudio once: `sudo apt install libportaudio2` (Fedora: `sudo dnf install portaudio`).
+
 These steps are needed only once, the first time. After that, ursoTTS opens like any other app.
 
-<p><img src="images/app-installed.png" width="68%" alt="The installed app on first launch, working in ~/ursoTTS"> <img src="images/app-about.png" width="29%" alt="Help → About ursoTTS"></p>
+<img src="images/app-about.png" width="300" alt="Help → About ursoTTS">
 
 On first launch the voice lists are empty: record your sample with **● Record a voice sample…** (macOS asks once for microphone access) or add a file with **+ Add voice file…**. **Help → About ursoTTS** shows the version.
 
 ### 7.3 Change the app with Claude Code
 
-![The Claude Code view in the desktop app](images/app-claude.png)
+![The Claude Code page in the desktop app](images/app-claude.png)
 
-The **Claude Code** view (the terminal icon) lets you change the app itself by asking in plain words, for example "Make the sidebar 340 px wide" or "Add a Speed slider". It runs the Claude Code command line (`claude`) with the same Claude login you use in VS Code.
+**Claude Code** (under TOOLS in the sidebar) lets you change the app itself by asking in plain words, for example "Make the sidebar 340 px wide" or "Add a Speed slider". It runs the Claude Code command line (`claude`) with the same Claude login you use in VS Code.
 
-1. Choose a mode: **Ask** (Claude explains and changes nothing) or **Edit the app**.
+1. Choose a mode: **Ask (no changes)** (Claude explains and changes nothing) or **Edit the app**.
 2. Type your request, or pick one of the **Ideas**, and click **Send to Claude** (**⌘↵**). The transcript shows what Claude reads and edits.
 3. Click **⟳ Restart app** to see the change.
 4. Don't like it? Click **↶ Undo last change**. The app saves a backup of its own files before every edit (the last five are kept in `.cache/claude_undo/`), then restart again.
@@ -704,7 +741,7 @@ ursotts check
 A healthy setup looks like this:
 
 ```
-ursotts 1.0.0
+ursotts 1.1.0
 engine: chatterbox
 torch 2.6.0 | best device: mps
 chatterbox: installed
@@ -806,7 +843,7 @@ Press **Ctrl+C** to stop it. Details are in [6.1](#61-start-and-stop-it).
 
 ### 8.9 Windows and servers
 
-- **Windows:** the web UI, the desktop app and the terminal commands all work. An NVIDIA GPU is fastest; install ffmpeg with `winget install ffmpeg` and activate with `.venv\Scripts\activate`. The desktop app plays WAV files with Windows' built-in player, so ■ Stop works. A Windows installer is also available (see [7.2](#72-install-without-python-dmg--exe)).
+- **Windows:** the web UI, the desktop app and the terminal commands all work. An NVIDIA GPU is fastest; install ffmpeg with `winget install ffmpeg` and activate with `.venv\Scripts\activate`. The desktop app plays WAV files with Windows' built-in player, so ■ Stop works. A Windows installer is also available (see [7.2](#72-install-without-python-mac-windows-linux)).
 - **AWS EC2:** use `ursotts batch` or the web UI; the desktop app needs a screen, so it doesn't run there. Open the web UI through an SSH tunnel, `ssh -L 7860:localhost:7860 you@your-ec2-host`, then go to http://localhost:7860 on your own computer. Don't use `--share` or open port 7860 to the internet.
 - **S3:** ursoTTS works with ordinary folders, so copy files in and out with `aws s3 sync`:
 
@@ -972,6 +1009,6 @@ slower and slightly more expressive, then re-render output/test1.wav.
 ---
 
 <p align="center">
-  <img src="brand/avatar_160.png" width="64" alt="ursoTTS logo"><br>
+  <img src="brand/avatar_160.png" width="64" alt="ursoTTS U-bear"><br>
   <sub>ursoTTS · © 2026 Ursus (@ursomics)</sub>
 </p>

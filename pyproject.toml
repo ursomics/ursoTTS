@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ursotts"
-version = "1.0.0"
+version = "1.1.0"
 description = "Batch voice-cloned narration (English + Korean) for video creators, with a CLI, a web UI and a desktop app, built on open-source TTS."
 readme = "README.md"
 license = { text = "MIT" }
@@ -14,10 +14,11 @@ dependencies = ["numpy", "soundfile", "pyyaml", "imageio-ffmpeg"]   # imageio-ff
 
 [project.optional-dependencies]
 # setuptools<81: Chatterbox's watermarker (resemble-perth) still imports pkg_resources,
-# which setuptools 81+ removed.
-chatterbox = ["chatterbox-tts", "setuptools<81"]
+# which setuptools 81+ removed. chatterbox-tts>=0.1.7: older versions need pkuseg, which fails to build on new Pythons.
+chatterbox = ["chatterbox-tts>=0.1.7", "setuptools<81"]
 ui = ["gradio>=4.44"]
-all = ["chatterbox-tts", "setuptools<81", "gradio>=4.44", "sounddevice>=0.4.6"]   # sounddevice: recording in the desktop app
+app = ["PySide6-Essentials>=6.6", "sounddevice>=0.4.6"]   # the desktop app (Qt) and voice recording in it
+all = ["chatterbox-tts>=0.1.7", "setuptools<81", "gradio>=4.44", "PySide6-Essentials>=6.6", "sounddevice>=0.4.6"]
 
 [project.scripts]
 ursotts = "ursotts.cli:main"

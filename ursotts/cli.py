@@ -114,10 +114,11 @@ def cmd_ui(args):
 
 def cmd_app(args):
     try:
-        import tkinter  # noqa: F401
+        import PySide6.QtWidgets  # noqa: F401
     except ImportError:
-        sys.exit("The desktop app needs Tkinter. On a Mac, use Python from python.org, or run:\n"
-                 "  brew install python-tk@3.13   (match your Python version)\nThe web UI works without it:  ursotts ui")
+        sys.exit("The desktop app needs PySide6 (Qt). Install it once with:\n"
+                 '  pip install -e ".[all]"     (or: pip install PySide6-Essentials)\n'
+                 "The web UI works without it:  ursotts ui")
     restart = ["-c", args.config] + (["--engine", args.engine] if args.engine else [])
     if args.detach:
         # start a separate app process that doesn't depend on this terminal

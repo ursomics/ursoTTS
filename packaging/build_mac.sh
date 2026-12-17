@@ -1,131 +1,82 @@
 #!/usr/bin/env bash
-# Build ursoTTS.app and a styled .dmg on a Mac (Apple Silicon).
+# Build ursoTTS.app and a .dmg on a Mac (Apple Silicon or Intel).
 # Run from the project folder:  bash packaging/build_mac.sh
-# Korean edition (한국어 버전):  bash packaging/build_mac.sh --ko    (or URSOTTS_BUILD_LANG=ko)
+#
+# Output: dist/ursoTTS-<version>-mac-arm64.dmg  (Apple Silicon)
+#         dist/ursoTTS-<version>-mac-intel.dmg  (Intel)
+#
+# Signing and notarization are optional. They run only when these environment
+# variables are set (GitHub Actions sets them from the repository's secrets):
+#   MAC_SIGN_IDENTITY   e.g. "Developer ID Application: Your Name (TEAMID)"
+#                       (the certificate must be in your keychain)
+#   APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD
+#                       your Apple ID email, 10-character Team ID and an
+#                       app-specific password, for notarization
+# Without them you get an unsigned .dmg (users confirm once in Privacy & Security).
 set -euo pipefail
-
-# Which language the app opens in: --ko (or URSOTTS_BUILD_LANG=ko) builds the Korean edition.
-BUILD_LANG="${URSOTTS_BUILD_LANG:-en}"
-for arg in "$@"; do
-  case "$arg" in
-    --ko) BUILD_LANG=ko ;;
-    --en) BUILD_LANG=en ;;
-    *) echo "Unknown option: $arg (use --ko for the Korean edition)" >&2; exit 2 ;;
-  esac
-done
-case "$BUILD_LANG" in en|ko) ;; *) echo "URSOTTS_BUILD_LANG must be en or ko, not '$BUILD_LANG'" >&2; exit 2 ;; esac
-export BUILD_LANG
-
-# The installer's default language is the text file ursotts/assets/default_lang.txt (bundled by
-# ursotts.spec with the rest of assets/). Write it only for the build, then put things back, so an
-# English build after a Korean build is English again.
-LANG_FILE=ursotts/assets/default_lang.txt
-LANG_BACKUP=$(mktemp)
-HAD_LANG_FILE=0
-if [ -f "$LANG_FILE" ]; then cp "$LANG_FILE" "$LANG_BACKUP"; HAD_LANG_FILE=1; fi
-restore_lang_file() {
-  if [ "$HAD_LANG_FILE" = 1 ]; then cp "$LANG_BACKUP" "$LANG_FILE"; else rm -f "$LANG_FILE"; fi
-  rm -f "$LANG_BACKUP"
-}
-trap restore_lang_file EXIT
-if [ "$BUILD_LANG" = ko ]; then echo ko > "$LANG_FILE"; else rm -f "$LANG_FILE"; fi
-echo "Building the ${BUILD_LANG} edition"
-
 VERSION=$(python3 -c "import re;print(re.search(r'__version__ = \"([^\"]+)\"', open('ursotts/__init__.py').read()).group(1))")
+ARCH=$(uname -m)
+
+# REQUIRE_NOTARIZE=1 (set by the release workflow for version tags): stop unless
+# everything needed to sign and notarize is there, so no unsigned .dmg is published.
+if [ "${REQUIRE_NOTARIZE:-0}" = "1" ]; then
+  for v in MAC_SIGN_IDENTITY APPLE_ID APPLE_TEAM_ID APPLE_APP_PASSWORD; do
+    if [ -z "${!v:-}" ]; then echo "::error::$v is not set: add the Mac signing secrets (packaging/README.md)."; exit 1; fi
+  done
+fi
+
 python3 -m pip install --upgrade pip
-python3 -m pip install ".[chatterbox]" sounddevice pyinstaller pillow
-pyinstaller packaging/ursotts.spec --noconfirm --clean
-
-DMG="dist/ursoTTS-${VERSION}-mac-arm64.dmg"
-VOL="ursoTTS ${VERSION}"
-if [ "$BUILD_LANG" = ko ]; then
-  DMG="dist/ursoTTS-${VERSION}-mac-arm64_ko.dmg"
-  VOL="ursoTTS ${VERSION} 한국어"
-fi
-STAGE=dist/dmg && rm -rf "$STAGE" && mkdir -p "$STAGE"
-cp -R dist/ursoTTS.app "$STAGE/"
-
-# Re-sign the whole app consistently (ad-hoc, no Apple account needed). Without this,
-# macOS can stall for a very long time when first opening the large PyInstaller bundle.
-chmod -R u+w "$STAGE/ursoTTS.app"
-codesign --force --deep --sign - "$STAGE/ursoTTS.app"
-codesign --verify --deep --strict "$STAGE/ursoTTS.app"
-
-# Installer window background: warm panel with an arrow from the app to Applications.
-python3 - <<'PY'
-import os
-from PIL import Image, ImageDraw, ImageFont
-
-CORAL = (217, 119, 87)
-INK = (60, 52, 46)
-CREAM = (246, 239, 231)
-
-KOREAN = os.environ.get("BUILD_LANG") == "ko"
-CAPTION_EN = "Drag ursoTTS into Applications to install"
-CAPTION_KO = "ursoTTS를 응용 프로그램으로 드래그하세요"
-
-def font(size, paths=("/System/Library/Fonts/Helvetica.ttc",
-                      "/System/Library/Fonts/Supplemental/Arial.ttf")):
-    for p in paths:
-        try:
-            return ImageFont.truetype(p, size)
-        except Exception:
-            pass
-    return None
-
-def caption_font(size):
-    """(font, caption). Korean needs a Hangul font; if none loads, fall back to the English caption."""
-    if KOREAN:
-        f = font(size, (os.environ.get("URSOTTS_KO_FONT", ""),          # optional override (testing)
-                        "/System/Library/Fonts/AppleSDGothicNeo.ttc",
-                        "/System/Library/Fonts/Supplemental/AppleGothic.ttf"))
-        if f is not None:
-            return f, CAPTION_KO
-        print("warning: no Korean font found for the DMG caption; using the English caption")
-    return font(size) or ImageFont.load_default(), CAPTION_EN
-
-def draw(scale, path):
-    W, H = 660 * scale, 400 * scale
-    img = Image.new("RGB", (W, H), CREAM)
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, H - 8 * scale, W, H], fill=CORAL)
-    cy = 190 * scale
-    x0, x1 = 285 * scale, 378 * scale
-    d.line([(x0, cy), (x1 - 16 * scale, cy)], fill=CORAL, width=7 * scale)
-    d.polygon([(x1, cy), (x1 - 26 * scale, cy - 18 * scale),
-               (x1 - 26 * scale, cy + 18 * scale)], fill=CORAL)
-    f, text = caption_font(18 * scale)
-    w = d.textlength(text, font=f)
-    d.text(((W - w) / 2, 328 * scale), text, fill=INK, font=f)
-    img.save(path)
-
-draw(1, "dist/dmg-bg.png")
-draw(2, "dist/dmg-bg@2x.png")
-PY
-tiffutil -cathidpicheck dist/dmg-bg.png dist/dmg-bg@2x.png -out dist/dmg-bg.tiff
-
-if ! command -v create-dmg >/dev/null 2>&1; then
-  brew install create-dmg || true
-fi
-
-rm -f "$DMG"
-if command -v create-dmg >/dev/null 2>&1 && create-dmg \
-    --volname "$VOL" \
-    --background dist/dmg-bg.tiff \
-    --window-pos 200 120 \
-    --window-size 660 400 \
-    --icon-size 128 \
-    --text-size 14 \
-    --icon "ursoTTS.app" 180 190 \
-    --hide-extension "ursoTTS.app" \
-    --app-drop-link 480 190 \
-    "$DMG" "$STAGE"; then
-  echo "Built styled $DMG"
+if [ "$ARCH" = "arm64" ]; then
+  LABEL=mac-arm64
+  python3 -m pip install ".[chatterbox,app]" pyinstaller
 else
-  echo "create-dmg was unavailable or failed; building a plain DMG instead."
-  hdiutil detach "/Volumes/$VOL" -force >/dev/null 2>&1 || true
-  rm -f "$DMG" dist/rw.*.dmg
-  ln -s /Applications "$STAGE/Applications"
-  hdiutil create -volname "$VOL" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
-  echo "Built $DMG"
+  # Intel Macs: PyTorch stopped publishing Intel macOS builds after 2.2.2, while
+  # Chatterbox asks for 2.6.0. Install Chatterbox's code without that pin and its
+  # other requirements against PyTorch 2.2.2.
+  LABEL=mac-intel
+  printf 'torch==2.2.2\ntorchaudio==2.2.2\nnumpy<2\n' > /tmp/ursotts-intel-constraints.txt
+  C="-c /tmp/ursotts-intel-constraints.txt"
+  python3 -m pip install $C torch torchaudio numpy
+  python3 -m pip install --no-deps chatterbox-tts
+  python3 -m pip install $C "librosa==0.11.0" s3tokenizer "transformers==5.2.0" "diffusers==0.29.0" \
+    resemble-perth "conformer==0.3.2" "safetensors==0.5.3" spacy-pkuseg "pykakasi==2.3.0" pyloudnorm \
+    omegaconf "setuptools<81" soundfile pyyaml imageio-ffmpeg "sounddevice>=0.4.6" "PySide6-Essentials>=6.6" pyinstaller
+  python3 -m pip install --no-deps .
 fi
+
+pyinstaller packaging/ursotts.spec --noconfirm --clean
+APP=dist/ursoTTS.app
+
+if [ -n "${MAC_SIGN_IDENTITY:-}" ]; then
+  echo "Signing with: $MAC_SIGN_IDENTITY"
+  ENT=packaging/entitlements.plist
+  sign() { codesign --force --timestamp --options runtime --entitlements "$ENT" --sign "$MAC_SIGN_IDENTITY" "$1"; }
+  # Inside out: every native library and executable first, then the app itself.
+  while IFS= read -r -d '' f; do
+    if file -b "$f" | grep -q "Mach-O"; then sign "$f"; fi
+  done < <(find "$APP/Contents" -type f -print0)
+  # Qt (PySide6) comes as .framework bundles; each bundle is signed too, innermost first
+  while IFS= read -r -d '' fw; do sign "$fw"; done < <(find "$APP/Contents" -depth -type d -name "*.framework" -print0)
+  sign "$APP"
+  codesign --verify --deep --strict --verbose=2 "$APP"
+fi
+
+STAGE=dist/dmg && rm -rf "$STAGE" && mkdir -p "$STAGE"
+cp -R "$APP" "$STAGE/"
+ln -s /Applications "$STAGE/Applications"          # drag-to-install shortcut
+DMG="dist/ursoTTS-${VERSION}-${LABEL}.dmg"
+hdiutil create -volname "ursoTTS ${VERSION}" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+
+if [ -n "${MAC_SIGN_IDENTITY:-}" ]; then
+  codesign --force --timestamp --sign "$MAC_SIGN_IDENTITY" "$DMG"
+  if [ -n "${APPLE_ID:-}" ] && [ -n "${APPLE_TEAM_ID:-}" ] && [ -n "${APPLE_APP_PASSWORD:-}" ]; then
+    echo "Sending to Apple for notarization (usually 5–30 minutes)…"
+    xcrun notarytool submit "$DMG" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" \
+      --password "$APPLE_APP_PASSWORD" --wait --timeout 2h
+    xcrun stapler staple "$DMG"
+    spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
+  else
+    echo "Signed, but not notarized (APPLE_ID / APPLE_TEAM_ID / APPLE_APP_PASSWORD not set)."
+  fi
+fi
+echo "Built $DMG"
