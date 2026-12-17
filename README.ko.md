@@ -148,7 +148,7 @@ ursotts ui
 
 ### 데스크톱 앱으로
 
-<p align="center"><img src="docs/images/app-tabs.gif" alt="ursoTTS 데스크톱 앱: Speak, Pronunciation, Batch, Claude Code 페이지, 라이트 테마, 한국어 화면" width="92%"></p>
+<p align="center"><img src="docs/images/app-tabs-ko.gif" alt="ursoTTS 데스크톱 앱(한국어 화면): 말하기, 발음, 일괄 처리, Claude Code 페이지와 라이트 테마" width="92%"></p>
 
 ```bash
 ursotts app

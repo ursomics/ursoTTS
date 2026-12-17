@@ -581,7 +581,7 @@ ursoTTS가 샘플을 자동으로 변환하므로(모노, 24 kHz, 최대 30초) 
 
 ### 7.1 데스크톱 앱 시작하기
 
-![ursoTTS 데스크톱 앱: 다크 테마의 Speak 페이지](images/app-speak.png)
+![ursoTTS 데스크톱 앱: 한국어 화면, 다크 테마의 말하기 페이지](images/app-ko-speak.png)
 
 Claude Code에서 **시작하기**:
 
@@ -615,20 +615,20 @@ ursotts app
 | **Output** (아래) | 시간이 표시되는 실시간 기록입니다. 위쪽 손잡이를 끌어 높이를 바꾸고, **⌘J**로 보이거나 숨깁니다 |
 | **상태 표시줄** | 버전, 엔진, 목소리 모델의 로드 상태를 보여 줍니다 |
 
-<p><img src="images/app-pronunciation.png" width="49%" alt="데스크톱 앱: Pronunciation 페이지"> <img src="images/app-batch.png" width="49%" alt="데스크톱 앱: Batch 페이지"></p>
+<p><img src="images/app-ko-pron.png" width="49%" alt="데스크톱 앱: 발음 페이지"> <img src="images/app-ko-batch.png" width="49%" alt="데스크톱 앱: 일괄 처리 페이지"></p>
 
 **사이드바 아래의 스위치.** 누르는 즉시 적용되고, 고른 값을 기억합니다:
 
-<img src="images/app-switches.png" width="280" alt="TEXT SIZE, THEME, LANGUAGE 스위치">
+<img src="images/app-ko-switches.png" width="280" alt="글자 크기, 테마, 언어 스위치">
 
 - **TEXT SIZE(글자 크기):** 작게, 보통, 크게 **A**. 다른 크기는 **View → Bigger text / Smaller text**(**⌘+** / **⌘−**)를 쓰고, **⌘0**은 보통 크기로 돌아갑니다.
 - **THEME(테마):** **☀︎ Light**, **Auto**(컴퓨터의 라이트/다크 설정을 따름), **☾ Dark**.
 - **LANGUAGE(언어):** **EN** 또는 **한국어**를 누르면 모든 메뉴, 버튼, 안내 문구가 영어와 한국어 사이에서 바뀝니다. **⌘L**(**View → Language → Switch EN ⇄ KO**)을 누르면 두 언어를 오갑니다. 대본, 목소리, 설정, 불러온 목소리 모델은 그대로이고 화면의 글자만 바뀝니다. (내레이션을 만드는 중에는 끝난 뒤에 바꾸세요.)
 - **Open config.yaml(config.yaml 열기)**은 목소리와 내레이션 설정 파일을 텍스트 편집기로 엽니다.
 
-<p><img src="images/app-speak-light.png" width="49%" alt="라이트 테마의 Speak 페이지"> <img src="images/app-korean.png" width="49%" alt="화면 언어를 한국어로 바꾼 같은 페이지"></p>
+<p><img src="images/app-ko-speak-light.png" width="49%" alt="라이트 테마의 말하기 페이지"> <img src="images/app-speak.png" width="49%" alt="화면 언어를 영어(EN)로 바꾼 같은 페이지"></p>
 
-이 설명서는 영어 화면의 이름을 쓰고, 필요한 곳에는 한국어 화면의 이름을 괄호에 함께 적습니다.
+이 장의 스크린샷은 한국어 화면입니다. 본문은 영어 화면의 이름을 쓰고, 필요한 곳에는 한국어 화면의 이름을 괄호에 함께 적습니다.
 
 단축키: **⌘↵** 열린 페이지 실행, **⌘1–4** 페이지 전환, **⌘O** 대본 열기, **⌘S** 저장(**⇧⌘S** 다른 이름으로 저장), **⌘J** Output 보이기/숨기기, **⌘L** EN ⇄ KO 전환, **⌘,** `config.yaml` 열기. Windows와 Linux에서는 **⌘** 대신 **Ctrl**을 누릅니다. Batch의 폴더 창에는 **New Folder** 버튼이 있습니다. 창 크기, 글자 크기, 테마, 언어, 마지막 페이지, 대본, 폴더를 기억합니다.
 
@@ -707,7 +707,7 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 
 ### 7.3 Claude Code로 앱 바꾸기
 
-![데스크톱 앱의 Claude Code 페이지](images/app-claude.png)
+![데스크톱 앱의 Claude Code 페이지](images/app-ko-claude.png)
 
 사이드바 TOOLS(도구)의 **Claude Code** 페이지에서는 "사이드바를 340 px로 넓혀 줘", "Speed 슬라이더를 추가해 줘"처럼 말로 요청해 앱 자체를 바꿀 수 있습니다. VS Code에서 쓰는 것과 같은 Claude 로그인으로 Claude Code 명령줄(`claude`)을 실행합니다.
 
