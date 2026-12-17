@@ -34,7 +34,8 @@ else
   # Chatterbox asks for 2.6.0. Install Chatterbox's code without that pin and its
   # other requirements against PyTorch 2.2.2.
   LABEL=mac-intel
-  printf 'torch==2.2.2\ntorchaudio==2.2.2\nnumpy<2\n' > /tmp/ursotts-intel-constraints.txt
+  # llvmlite/numba: newer releases have no Intel Mac wheels and fail to build from source.
+  printf 'torch==2.2.2\ntorchaudio==2.2.2\nnumpy<2\nllvmlite==0.43.0\nnumba==0.60.0\n' > /tmp/ursotts-intel-constraints.txt
   C="-c /tmp/ursotts-intel-constraints.txt"
   python3 -m pip install $C torch torchaudio numpy
   python3 -m pip install --no-deps chatterbox-tts
