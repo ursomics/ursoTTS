@@ -2,10 +2,12 @@
 #   ursoTTS-<version>-mac-arm64.dmg          macOS, Apple Silicon (signed + notarized when the secrets are set)
 #   ursoTTS-<version>-mac-intel.dmg          macOS, Intel         (signed + notarized when the secrets are set)
 #   ursoTTS-<version>-windows-setup.exe      Windows 64-bit
-#   ursoTTS-<version>-linux-x86_64.AppImage  Linux 64-bit
+#   ursoTTS-<version>-linux-x86_64.AppImage  Linux 64-bit (any distribution)
+#   ursotts_<version>_amd64.deb              Linux 64-bit (Ubuntu, Debian, Mint...)
+#   ursoTTS-<version>-linux-x86_64.tar.gz    Linux 64-bit (plain folder)
 # Runs when you push a version tag (v1.1.0 and so on): all four builds run, the Mac
 # builds must be signed and notarized, and only when every build succeeds is the
-# GitHub Release created with the four files and the notes from
+# GitHub Release created with the installers and the notes from
 # packaging/release_notes/<tag>.md. Run it by hand from the Actions tab for a test
 # build (the files are then kept as workflow artifacts and nothing is published).
 #
@@ -104,7 +106,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ursoTTS-Linux
-          path: dist/*.AppImage
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.tar.gz
 
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -116,7 +121,7 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Create the release with the four installers
+      - name: Create the release with the installers
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
@@ -124,5 +129,5 @@ jobs:
           ls -l dist
           NOTES="packaging/release_notes/${TAG}.md"
           [ -f "$NOTES" ] || { echo "::error::$NOTES is missing"; exit 1; }
-          gh release create "$TAG" dist/*.dmg dist/*-windows-setup.exe dist/*.AppImage \
+          gh release create "$TAG" dist/*.dmg dist/*-windows-setup.exe dist/*.AppImage dist/*.deb dist/*.tar.gz \
             --title "ursoTTS ${TAG#v}" --notes-file "$NOTES" --latest

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 (2026-12-17)
+
+### Installers
+- Two more Linux downloads next to the AppImage: a **.deb** package for Ubuntu, Debian, Mint and Pop!_OS (installs to /opt/ursotts with an app-menu icon and the libraries it needs) and a **.tar.gz** folder that needs no installation (with `add-to-menu.sh`).
+- Release builds: Apple Silicon builds on `macos-15`, the Intel Mac build pins numba/llvmlite to versions with Intel wheels, and the disk-image step retries when the build machine reports "Resource busy".
+
+### Docs
+- README and manual (English and Korean): the three Linux downloads and how to install each; Korean-interface screenshots in the Korean docs.
+
 ## 1.1.0 (2026-12-17)
 
 ### Desktop app

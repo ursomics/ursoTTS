@@ -649,10 +649,12 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 
 | 컴퓨터 | 파일 | 설치 |
 |---|---|---|
-| Apple Silicon Mac (M1 이후) | `ursoTTS-1.1.0-mac-arm64.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
-| Intel 프로세서 Mac | `ursoTTS-1.1.0-mac-intel.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
-| Windows 10/11 (64비트) | `ursoTTS-1.1.0-windows-setup.exe` | 실행한 뒤 안내에 따라 설치 |
-| Linux (64비트) | `ursoTTS-1.1.0-linux-x86_64.AppImage` | 실행을 허용한 뒤 더블클릭(아래 참고) |
+| Apple Silicon Mac (M1 이후) | `ursoTTS-1.1.1-mac-arm64.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
+| Intel 프로세서 Mac | `ursoTTS-1.1.1-mac-intel.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
+| Windows 10/11 (64비트) | `ursoTTS-1.1.1-windows-setup.exe` | 실행한 뒤 안내에 따라 설치 |
+| Linux (64비트, 모든 배포판) | `ursoTTS-1.1.1-linux-x86_64.AppImage` | 실행을 허용한 뒤 더블클릭(아래 참고) |
+| Linux (Ubuntu, Debian, Mint, Pop!_OS) | `ursotts_1.1.1_amd64.deb` | 설치하면(아래 참고) 앱 메뉴에 ursoTTS가 생김 |
+| Linux (일반 폴더) | `ursoTTS-1.1.1-linux-x86_64.tar.gz` | 압축을 풀고 `ursoTTS` 실행(아래 참고) |
 
 내 Mac이 어느 쪽인지 모르겠다면  → **이 Mac에 관하여**를 고르세요. *칩: Apple M…*이면 Apple Silicon, *프로세서: Intel…*이면 Intel입니다. 파일 이름의 버전 번호는 릴리스마다 바뀝니다.
 
@@ -678,11 +680,17 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 **Windows에서 처음 열 때.** 처음에는 Microsoft Defender SmartScreen이 설치 파일 실행을 막을 수 있습니다:
 
 1. *Windows의 PC 보호* 창에서 **추가 정보**를 누릅니다.
-2. 앱 이름이 **ursoTTS-1.1.0-windows-setup.exe**인지 확인한 뒤 **실행**을 누르고 설치 안내를 따릅니다.
+2. 앱 이름이 **ursoTTS-1.1.1-windows-setup.exe**인지 확인한 뒤 **실행**을 누르고 설치 안내를 따릅니다.
 
 <p><img src="images/install-win-01-more-info.png" width="49%" alt="SmartScreen: 추가 정보 누르기"> <img src="images/install-win-02-run-anyway.png" width="49%" alt="SmartScreen: 실행"></p>
 
-**Linux에서 처음 열 때.** AppImage는 앱 전체가 파일 하나에 들어 있는 형식이라, 시스템에 따로 설치하지 않습니다.
+**Linux에서 처음 열 때.** 다운로드 파일이 세 가지이니 하나를 고르세요:
+
+- **AppImage**(추천, 모든 배포판): 앱 전체가 파일 하나에 들어 있어 시스템에 따로 설치하지 않습니다.
+- **.deb**(Ubuntu, Debian, Mint, Pop!_OS): 일반 설치 방식으로 앱 메뉴에 아이콘이 생기고, 다른 앱처럼 제거합니다.
+- **.tar.gz**(모든 배포판): 일반 폴더입니다. 아무 곳에나 압축을 풀고 실행합니다.
+
+**AppImage:**
 
 1. 파일 실행을 허용합니다. 파일을 오른쪽 클릭 → **속성** → **권한** → **프로그램으로 실행 허용**을 켭니다. 또는 파일이 있는 폴더의 터미널에서:
 
@@ -693,11 +701,22 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 2. 더블클릭하거나 터미널에서 실행합니다:
 
    ```bash
-   ./ursoTTS-1.1.0-linux-x86_64.AppImage
+   ./ursoTTS-1.1.1-linux-x86_64.AppImage
    ```
 
 3. 실행되지 않고 **FUSE**가 언급되면 한 번 설치하세요(Ubuntu, Debian): `sudo apt install libfuse2`.
-4. 앱에서 목소리를 녹음하려면 PortAudio를 한 번 설치하세요: `sudo apt install libportaudio2` (Fedora: `sudo dnf install portaudio`).
+
+**.deb:** 파일을 더블클릭한 뒤 소프트웨어 설치 창에서 **설치**를 누르거나, 파일이 있는 폴더의 터미널에서:
+
+```bash
+sudo apt install ./ursotts_1.1.1_amd64.deb
+```
+
+`/opt/ursotts`에 설치되고, 앱 메뉴에 **ursoTTS**가 생기며, 필요한 라이브러리도 함께 설치됩니다. 제거: `sudo apt remove ursotts`.
+
+**.tar.gz:** 압축을 풀고(더블클릭 또는 `tar -xzf ursoTTS-*-linux-x86_64.tar.gz`) 폴더를 열어 `./ursoTTS`를 실행합니다. `./add-to-menu.sh`를 한 번 실행하면 앱 메뉴에 추가됩니다. 제거하려면 폴더를 지우면 됩니다. AppImage와 .tar.gz는 Qt 라이브러리를 한 번 설치해야 합니다: `sudo apt install libxcb-cursor0 libxkbcommon-x11-0 libegl1`.
+
+**공통:** 앱에서 목소리를 녹음하려면 PortAudio를 한 번 설치하세요: `sudo apt install libportaudio2` (Fedora: `sudo dnf install portaudio`). .deb는 자동으로 설치합니다.
 
 이 과정은 처음 한 번만 하면 됩니다. 그다음부터는 다른 앱처럼 바로 열립니다.
 
@@ -763,7 +782,7 @@ ursotts check
 설정이 잘 되어 있으면 이렇게 나옵니다:
 
 ```
-ursotts 1.1.0
+ursotts 1.1.1
 engine: chatterbox
 torch 2.6.0 | best device: mps
 chatterbox: installed

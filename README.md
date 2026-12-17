@@ -81,12 +81,14 @@ Get the installer for your computer from the [latest release](https://github.com
 
 | Computer | File | Install |
 |---|---|---|
-| **Mac** (Apple Silicon: M1 and later) | `ursoTTS-1.1.0-mac-arm64.dmg` | Open it and drag **ursoTTS** into **Applications** |
-| **Mac** (Intel) | `ursoTTS-1.1.0-mac-intel.dmg` | Open it and drag **ursoTTS** into **Applications** |
-| **Windows** (64-bit) | `ursoTTS-1.1.0-windows-setup.exe` | Run it and follow the steps |
-| **Linux** (64-bit) | `ursoTTS-1.1.0-linux-x86_64.AppImage` | Make it executable, then double-click it |
+| **Mac** (Apple Silicon: M1 and later) | `ursoTTS-1.1.1-mac-arm64.dmg` | Open it and drag **ursoTTS** into **Applications** |
+| **Mac** (Intel) | `ursoTTS-1.1.1-mac-intel.dmg` | Open it and drag **ursoTTS** into **Applications** |
+| **Windows** (64-bit) | `ursoTTS-1.1.1-windows-setup.exe` | Run it and follow the steps |
+| **Linux** (64-bit, any distribution) | `ursoTTS-1.1.1-linux-x86_64.AppImage` | Make it executable, then double-click it |
+| **Linux** (Ubuntu, Debian, Mint) | `ursotts_1.1.1_amd64.deb` | Double-click to install, or `sudo apt install ./ursotts_1.1.1_amd64.deb` |
+| **Linux** (plain folder) | `ursoTTS-1.1.1-linux-x86_64.tar.gz` | Unpack it and run `ursoTTS` inside |
 
-- **First open:** the Mac apps are signed and notarized by Apple, so they open like any other app. Windows SmartScreen asks once: **More info** → **Run anyway**. On Linux, allow the file to run first (right-click → **Properties** → **Allow executing file as program**, or `chmod +x ursoTTS-*.AppImage`). All steps are in the [manual, with screenshots](docs/MANUAL.md#72-install-without-python-mac-windows-linux).
+- **First open:** the Mac apps are signed and notarized by Apple, so they open like any other app. Windows SmartScreen asks once: **More info** → **Run anyway**. On Linux, allow the AppImage to run first (right-click → **Properties** → **Allow executing file as program**, or `chmod +x ursoTTS-*.AppImage`); the .deb adds ursoTTS to your app menu, and the .tar.gz needs no installation. All steps are in the [manual, with screenshots](docs/MANUAL.md#72-install-without-python-mac-windows-linux).
 - **First narration** downloads the voice model (a few GB) once, so you need an internet connection the first time.
 - Your files live in a **`ursoTTS`** folder in your home folder: put voice samples in `voices/`, scripts in `scripts/`, and find results in `output/`.
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ursotts"
-version = "1.1.0"
+version = "1.1.1"
 description = "Batch voice-cloned narration (English + Korean) for video creators, with a CLI, a web UI and a desktop app, built on open-source TTS."
 readme = "README.md"
 license = { text = "MIT" }

@@ -627,10 +627,12 @@ The desktop app is also available as a normal installer, for people who don't wa
 
 | Computer | File | Install |
 |---|---|---|
-| Mac with Apple Silicon (M1 and later) | `ursoTTS-1.1.0-mac-arm64.dmg` | Open it and drag **ursoTTS** into **Applications** |
-| Mac with an Intel processor | `ursoTTS-1.1.0-mac-intel.dmg` | Open it and drag **ursoTTS** into **Applications** |
-| Windows 10/11 (64-bit) | `ursoTTS-1.1.0-windows-setup.exe` | Run it and follow the steps |
-| Linux (64-bit) | `ursoTTS-1.1.0-linux-x86_64.AppImage` | Allow it to run, then double-click it (below) |
+| Mac with Apple Silicon (M1 and later) | `ursoTTS-1.1.1-mac-arm64.dmg` | Open it and drag **ursoTTS** into **Applications** |
+| Mac with an Intel processor | `ursoTTS-1.1.1-mac-intel.dmg` | Open it and drag **ursoTTS** into **Applications** |
+| Windows 10/11 (64-bit) | `ursoTTS-1.1.1-windows-setup.exe` | Run it and follow the steps |
+| Linux (64-bit, any distribution) | `ursoTTS-1.1.1-linux-x86_64.AppImage` | Allow it to run, then double-click it (below) |
+| Linux (Ubuntu, Debian, Mint, Pop!_OS) | `ursotts_1.1.1_amd64.deb` | Install it (below); ursoTTS appears in your app menu |
+| Linux (plain folder) | `ursoTTS-1.1.1-linux-x86_64.tar.gz` | Unpack it and run `ursoTTS` (below) |
 
 Not sure which Mac you have? Choose  → **About This Mac**: *Chip: Apple M…* means Apple Silicon, *Processor: Intel…* means Intel. The version number in the file names changes with each release.
 
@@ -656,11 +658,17 @@ Using version 1.0.0, which wasn't signed yet? Then macOS blocks it the first tim
 **First open on Windows.** Microsoft Defender SmartScreen may stop the installer the first time:
 
 1. In *Windows protected your PC*, click **More info**.
-2. Check that the app is **ursoTTS-1.1.0-windows-setup.exe**, then click **Run anyway** and follow the installer.
+2. Check that the app is **ursoTTS-1.1.1-windows-setup.exe**, then click **Run anyway** and follow the installer.
 
 <p><img src="images/install-win-01-more-info.png" width="49%" alt="SmartScreen: click More info"> <img src="images/install-win-02-run-anyway.png" width="49%" alt="SmartScreen: Run anyway"></p>
 
-**First open on Linux.** An AppImage is the whole app in one file; nothing is installed system-wide.
+**First open on Linux.** There are three downloads; pick one:
+
+- **AppImage** (recommended, any distribution): the whole app in one file; nothing is installed system-wide.
+- **.deb** (Ubuntu, Debian, Mint, Pop!_OS): a normal install with an app-menu icon; uninstall like any other app.
+- **.tar.gz** (any distribution): a plain folder; unpack it anywhere and run it.
+
+**AppImage:**
 
 1. Allow the file to run: right-click it → **Properties** → **Permissions** → turn on **Allow executing file as program**. Or in a terminal, in the folder with the file:
 
@@ -671,11 +679,22 @@ Using version 1.0.0, which wasn't signed yet? Then macOS blocks it the first tim
 2. Double-click it, or start it from the terminal:
 
    ```bash
-   ./ursoTTS-1.1.0-linux-x86_64.AppImage
+   ./ursoTTS-1.1.1-linux-x86_64.AppImage
    ```
 
 3. If it doesn't start and mentions **FUSE**, install it once (Ubuntu and Debian): `sudo apt install libfuse2`.
-4. To record your voice in the app, install PortAudio once: `sudo apt install libportaudio2` (Fedora: `sudo dnf install portaudio`).
+
+**.deb:** double-click the file and click **Install** in the software installer, or in a terminal in the folder with the file:
+
+```bash
+sudo apt install ./ursotts_1.1.1_amd64.deb
+```
+
+It installs to `/opt/ursotts`, adds **ursoTTS** to your app menu and installs the libraries it needs. To uninstall: `sudo apt remove ursotts`.
+
+**.tar.gz:** unpack it (double-click, or `tar -xzf ursoTTS-*-linux-x86_64.tar.gz`), open the folder and run `./ursoTTS`. Run `./add-to-menu.sh` once to add it to your app menu. To uninstall, delete the folder. The AppImage and .tar.gz need the Qt libraries once: `sudo apt install libxcb-cursor0 libxkbcommon-x11-0 libegl1`.
+
+**All three:** to record your voice in the app, install PortAudio once: `sudo apt install libportaudio2` (Fedora: `sudo dnf install portaudio`). The .deb installs it for you.
 
 These steps are needed only once, the first time. After that, ursoTTS opens like any other app.
 
@@ -741,7 +760,7 @@ ursotts check
 A healthy setup looks like this:
 
 ```
-ursotts 1.1.0
+ursotts 1.1.1
 engine: chatterbox
 torch 2.6.0 | best device: mps
 chatterbox: installed
