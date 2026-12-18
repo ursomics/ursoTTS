@@ -641,12 +641,12 @@ The desktop app is also available as a normal installer, for people who don't wa
 
 | Computer | File | Install |
 |---|---|---|
-| Mac with Apple Silicon (M1 and later) | `ursoTTS-1.1.1-mac-arm64.dmg` | Open it and drag **ursoTTS** into **Applications** |
-| Mac with an Intel processor | `ursoTTS-1.1.1-mac-intel.dmg` | Open it and drag **ursoTTS** into **Applications** |
-| Windows 10/11 (64-bit) | `ursoTTS-1.1.1-windows-setup.exe` | Run it and follow the steps |
-| Linux (64-bit, any distribution) | `ursoTTS-1.1.1-linux-x86_64.AppImage` | Allow it to run, then double-click it (below) |
-| Linux (Ubuntu, Debian, Mint, Pop!_OS) | `ursoTTS-1.1.1-linux-amd64.deb` | Install it (below); ursoTTS appears in your app menu |
-| Linux (plain folder) | `ursoTTS-1.1.1-linux-x86_64.tar.gz` | Unpack it and run `ursoTTS` (below) |
+| Mac with Apple Silicon (M1 and later) | `ursoTTS-1.1.2-mac-arm64.dmg` | Open it and drag **ursoTTS** into **Applications** |
+| Mac with an Intel processor | `ursoTTS-1.1.2-mac-intel.dmg` | Open it and drag **ursoTTS** into **Applications** |
+| Windows 10/11 (64-bit) | `ursoTTS-1.1.2-windows-setup.exe` | Run it and follow the steps |
+| Linux (64-bit, any distribution) | `ursoTTS-1.1.2-linux-x86_64.AppImage` | Allow it to run, then double-click it (below) |
+| Linux (Ubuntu, Debian, Mint, Pop!_OS) | `ursoTTS-1.1.2-linux-amd64.deb` | Install it (below); ursoTTS appears in your app menu |
+| Linux (plain folder) | `ursoTTS-1.1.2-linux-x86_64.tar.gz` | Unpack it and run `ursoTTS` (below) |
 
 Not sure which Mac you have? Choose  → **About This Mac**: *Chip: Apple M…* means Apple Silicon, *Processor: Intel…* means Intel. The version number in the file names changes with each release.
 
@@ -663,7 +663,7 @@ Still using version 1.0.0, which wasn't signed? Update to the latest version; un
 **First open on Windows.** Microsoft Defender SmartScreen may stop the installer the first time:
 
 1. In *Windows protected your PC*, click **More info**.
-2. Check that the app is **ursoTTS-1.1.1-windows-setup.exe**, then click **Run anyway** and follow the installer.
+2. Check that the app is **ursoTTS-1.1.2-windows-setup.exe**, then click **Run anyway** and follow the installer.
 
 <p><img src="images/install-win-01-more-info.png" width="49%" alt="SmartScreen: click More info"> <img src="images/install-win-02-run-anyway.png" width="49%" alt="SmartScreen: Run anyway"></p>
 
@@ -684,7 +684,7 @@ Still using version 1.0.0, which wasn't signed? Update to the latest version; un
 2. Double-click it, or start it from the terminal:
 
    ```bash
-   ./ursoTTS-1.1.1-linux-x86_64.AppImage
+   ./ursoTTS-1.1.2-linux-x86_64.AppImage
    ```
 
 3. If it doesn't start and mentions **FUSE**, install it once (Ubuntu and Debian): `sudo apt install libfuse2`.
@@ -692,7 +692,7 @@ Still using version 1.0.0, which wasn't signed? Update to the latest version; un
 **.deb:** double-click the file and click **Install** in the software installer, or in a terminal in the folder with the file:
 
 ```bash
-sudo apt install ./ursoTTS-1.1.1-linux-amd64.deb
+sudo apt install ./ursoTTS-1.1.2-linux-amd64.deb
 ```
 
 It installs to `/opt/ursotts`, adds **ursoTTS** to your app menu and installs the libraries it needs. To uninstall: `sudo apt remove ursotts`.
@@ -765,7 +765,7 @@ ursotts check
 A healthy setup looks like this:
 
 ```
-ursotts 1.1.1
+ursotts 1.1.2
 engine: chatterbox
 torch 2.6.0 | best device: mps
 chatterbox: installed

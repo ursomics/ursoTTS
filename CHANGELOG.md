@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.1.2 (2026-12-18)
 
 ### Installers
+- **New Mac installer window:** the U-bear mark and the ursoTTS wordmark on cream, with a coral arrow from the app to Applications, sized so everything fits in one window without scrolling.
 - The Linux .deb is now named `ursoTTS-<version>-linux-amd64.deb`, so all three Linux downloads sit together on the release page.
 
 ### Web UI

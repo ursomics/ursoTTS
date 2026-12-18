@@ -663,12 +663,12 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 
 | 컴퓨터 | 파일 | 설치 |
 |---|---|---|
-| Apple Silicon Mac (M1 이후) | `ursoTTS-1.1.1-mac-arm64.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
-| Intel 프로세서 Mac | `ursoTTS-1.1.1-mac-intel.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
-| Windows 10/11 (64비트) | `ursoTTS-1.1.1-windows-setup.exe` | 실행한 뒤 안내에 따라 설치 |
-| Linux (64비트, 모든 배포판) | `ursoTTS-1.1.1-linux-x86_64.AppImage` | 실행을 허용한 뒤 더블클릭(아래 참고) |
-| Linux (Ubuntu, Debian, Mint, Pop!_OS) | `ursoTTS-1.1.1-linux-amd64.deb` | 설치하면(아래 참고) 앱 메뉴에 ursoTTS가 생김 |
-| Linux (일반 폴더) | `ursoTTS-1.1.1-linux-x86_64.tar.gz` | 압축을 풀고 `ursoTTS` 실행(아래 참고) |
+| Apple Silicon Mac (M1 이후) | `ursoTTS-1.1.2-mac-arm64.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
+| Intel 프로세서 Mac | `ursoTTS-1.1.2-mac-intel.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
+| Windows 10/11 (64비트) | `ursoTTS-1.1.2-windows-setup.exe` | 실행한 뒤 안내에 따라 설치 |
+| Linux (64비트, 모든 배포판) | `ursoTTS-1.1.2-linux-x86_64.AppImage` | 실행을 허용한 뒤 더블클릭(아래 참고) |
+| Linux (Ubuntu, Debian, Mint, Pop!_OS) | `ursoTTS-1.1.2-linux-amd64.deb` | 설치하면(아래 참고) 앱 메뉴에 ursoTTS가 생김 |
+| Linux (일반 폴더) | `ursoTTS-1.1.2-linux-x86_64.tar.gz` | 압축을 풀고 `ursoTTS` 실행(아래 참고) |
 
 내 Mac이 어느 쪽인지 모르겠다면  → **이 Mac에 관하여**를 고르세요. *칩: Apple M…*이면 Apple Silicon, *프로세서: Intel…*이면 Intel입니다. 파일 이름의 버전 번호는 릴리스마다 바뀝니다.
 
@@ -685,7 +685,7 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 **Windows에서 처음 열 때.** 처음에는 Microsoft Defender SmartScreen이 설치 파일 실행을 막을 수 있습니다:
 
 1. *Windows의 PC 보호* 창에서 **추가 정보**를 누릅니다.
-2. 앱 이름이 **ursoTTS-1.1.1-windows-setup.exe**인지 확인한 뒤 **실행**을 누르고 설치 안내를 따릅니다.
+2. 앱 이름이 **ursoTTS-1.1.2-windows-setup.exe**인지 확인한 뒤 **실행**을 누르고 설치 안내를 따릅니다.
 
 <p><img src="images/install-win-01-more-info.png" width="49%" alt="SmartScreen: 추가 정보 누르기"> <img src="images/install-win-02-run-anyway.png" width="49%" alt="SmartScreen: 실행"></p>
 
@@ -706,7 +706,7 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 2. 더블클릭하거나 터미널에서 실행합니다:
 
    ```bash
-   ./ursoTTS-1.1.1-linux-x86_64.AppImage
+   ./ursoTTS-1.1.2-linux-x86_64.AppImage
    ```
 
 3. 실행되지 않고 **FUSE**가 언급되면 한 번 설치하세요(Ubuntu, Debian): `sudo apt install libfuse2`.
@@ -714,7 +714,7 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 **.deb:** 파일을 더블클릭한 뒤 소프트웨어 설치 창에서 **설치**를 누르거나, 파일이 있는 폴더의 터미널에서:
 
 ```bash
-sudo apt install ./ursoTTS-1.1.1-linux-amd64.deb
+sudo apt install ./ursoTTS-1.1.2-linux-amd64.deb
 ```
 
 `/opt/ursotts`에 설치되고, 앱 메뉴에 **ursoTTS**가 생기며, 필요한 라이브러리도 함께 설치됩니다. 제거: `sudo apt remove ursotts`.
@@ -787,7 +787,7 @@ ursotts check
 설정이 잘 되어 있으면 이렇게 나옵니다:
 
 ```
-ursotts 1.1.1
+ursotts 1.1.2
 engine: chatterbox
 torch 2.6.0 | best device: mps
 chatterbox: installed
