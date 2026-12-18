@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Installers
+- The Linux .deb is now named `ursoTTS-<version>-linux-amd64.deb`, so all three Linux downloads sit together on the release page.
+
 ### Web UI
 - **New layout, like the desktop app:** a sidebar with the three steps (Speak, Pronunciation, Batch), a coral button that runs the open page, card-style pages, and switches for text size, **Light / Auto / Dark** theme and the interface language (**EN ⇄ 한국어**). The page remembers these choices in your browser.
 

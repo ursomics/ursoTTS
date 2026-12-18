@@ -645,7 +645,7 @@ The desktop app is also available as a normal installer, for people who don't wa
 | Mac with an Intel processor | `ursoTTS-1.1.1-mac-intel.dmg` | Open it and drag **ursoTTS** into **Applications** |
 | Windows 10/11 (64-bit) | `ursoTTS-1.1.1-windows-setup.exe` | Run it and follow the steps |
 | Linux (64-bit, any distribution) | `ursoTTS-1.1.1-linux-x86_64.AppImage` | Allow it to run, then double-click it (below) |
-| Linux (Ubuntu, Debian, Mint, Pop!_OS) | `ursotts_1.1.1_amd64.deb` | Install it (below); ursoTTS appears in your app menu |
+| Linux (Ubuntu, Debian, Mint, Pop!_OS) | `ursoTTS-1.1.1-linux-amd64.deb` | Install it (below); ursoTTS appears in your app menu |
 | Linux (plain folder) | `ursoTTS-1.1.1-linux-x86_64.tar.gz` | Unpack it and run `ursoTTS` (below) |
 
 Not sure which Mac you have? Choose  → **About This Mac**: *Chip: Apple M…* means Apple Silicon, *Processor: Intel…* means Intel. The version number in the file names changes with each release.
@@ -692,7 +692,7 @@ Still using version 1.0.0, which wasn't signed? Update to the latest version; un
 **.deb:** double-click the file and click **Install** in the software installer, or in a terminal in the folder with the file:
 
 ```bash
-sudo apt install ./ursotts_1.1.1_amd64.deb
+sudo apt install ./ursoTTS-1.1.1-linux-amd64.deb
 ```
 
 It installs to `/opt/ursotts`, adds **ursoTTS** to your app menu and installs the libraries it needs. To uninstall: `sudo apt remove ursotts`.

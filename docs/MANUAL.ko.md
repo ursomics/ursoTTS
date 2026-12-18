@@ -667,7 +667,7 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 | Intel 프로세서 Mac | `ursoTTS-1.1.1-mac-intel.dmg` | 파일을 열고 **ursoTTS**를 **응용 프로그램(Applications)**으로 끌어다 놓기 |
 | Windows 10/11 (64비트) | `ursoTTS-1.1.1-windows-setup.exe` | 실행한 뒤 안내에 따라 설치 |
 | Linux (64비트, 모든 배포판) | `ursoTTS-1.1.1-linux-x86_64.AppImage` | 실행을 허용한 뒤 더블클릭(아래 참고) |
-| Linux (Ubuntu, Debian, Mint, Pop!_OS) | `ursotts_1.1.1_amd64.deb` | 설치하면(아래 참고) 앱 메뉴에 ursoTTS가 생김 |
+| Linux (Ubuntu, Debian, Mint, Pop!_OS) | `ursoTTS-1.1.1-linux-amd64.deb` | 설치하면(아래 참고) 앱 메뉴에 ursoTTS가 생김 |
 | Linux (일반 폴더) | `ursoTTS-1.1.1-linux-x86_64.tar.gz` | 압축을 풀고 `ursoTTS` 실행(아래 참고) |
 
 내 Mac이 어느 쪽인지 모르겠다면  → **이 Mac에 관하여**를 고르세요. *칩: Apple M…*이면 Apple Silicon, *프로세서: Intel…*이면 Intel입니다. 파일 이름의 버전 번호는 릴리스마다 바뀝니다.
@@ -714,7 +714,7 @@ Python이나 터미널을 쓰고 싶지 않은 분을 위해 데스크톱 앱을
 **.deb:** 파일을 더블클릭한 뒤 소프트웨어 설치 창에서 **설치**를 누르거나, 파일이 있는 폴더의 터미널에서:
 
 ```bash
-sudo apt install ./ursotts_1.1.1_amd64.deb
+sudo apt install ./ursoTTS-1.1.1-linux-amd64.deb
 ```
 
 `/opt/ursotts`에 설치되고, 앱 메뉴에 **ursoTTS**가 생기며, 필요한 라이브러리도 함께 설치됩니다. 제거: `sudo apt remove ursotts`.

@@ -9,7 +9,7 @@ This folder turns the desktop app (PySide6 / Qt) into installers:
 | `build_mac.sh` | Builds `ursoTTS.app` and a `.dmg` on a Mac: `mac-arm64` on Apple Silicon, `mac-intel` on Intel. Signs and notarizes when the signing settings are present |
 | `entitlements.plist` | Permissions the signed Mac app needs (Python/PyTorch native code, microphone) |
 | `build_windows.ps1` + `ursotts.iss` | Builds `ursoTTS-<version>-windows-setup.exe` on Windows (needs Inno Setup 6) |
-| `build_linux.sh` | Builds the Linux downloads on Linux: `ursoTTS-<version>-linux-x86_64.AppImage`, `ursotts_<version>_amd64.deb` and `ursoTTS-<version>-linux-x86_64.tar.gz` |
+| `build_linux.sh` | Builds the Linux downloads on Linux: `ursoTTS-<version>-linux-x86_64.AppImage`, `ursoTTS-<version>-linux-amd64.deb` and `ursoTTS-<version>-linux-x86_64.tar.gz` |
 | `icons/` | `ursoTTS.icns` (macOS), `ursoTTS.ico` (Windows) and `ursoTTS_1024.png`, from the brand kit |
 
 ## Easiest: let GitHub build them
@@ -24,7 +24,7 @@ This folder turns the desktop app (PySide6 / Qt) into installers:
 | `ursoTTS-<version>-mac-intel.dmg` | Mac with an Intel processor |
 | `ursoTTS-<version>-windows-setup.exe` | Windows 10/11, 64-bit |
 | `ursoTTS-<version>-linux-x86_64.AppImage` | Linux, 64-bit, one file (Ubuntu 22.04 or newer and similar) |
-| `ursotts_<version>_amd64.deb` | Linux, 64-bit: Ubuntu, Debian, Mint, Pop!_OS (installs to /opt/ursotts) |
+| `ursoTTS-<version>-linux-amd64.deb` | Linux, 64-bit: Ubuntu, Debian, Mint, Pop!_OS (installs to /opt/ursotts) |
 | `ursoTTS-<version>-linux-x86_64.tar.gz` | Linux, 64-bit: a plain folder |
 
 If a build fails, nothing is published: fix it, delete the tag (`git push --delete origin v1.1.1 && git tag -d v1.1.1`) and push it again. You can also run the workflow by hand from the **Actions** tab for a test build; the files are then kept as workflow artifacts and no release is made.

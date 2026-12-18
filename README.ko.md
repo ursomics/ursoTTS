@@ -85,7 +85,7 @@
 | **Mac** (Intel) | `ursoTTS-1.1.1-mac-intel.dmg` | 파일을 열고 **ursoTTS** 아이콘을 **응용 프로그램(Applications)** 폴더로 드래그하세요. |
 | **Windows** (64비트) | `ursoTTS-1.1.1-windows-setup.exe` | 설치 파일을 실행한 뒤 안내에 따라 설치하세요. |
 | **Linux** (64비트, 모든 배포판) | `ursoTTS-1.1.1-linux-x86_64.AppImage` | 실행 권한을 준 뒤 더블클릭하세요. |
-| **Linux** (Ubuntu, Debian, Mint) | `ursotts_1.1.1_amd64.deb` | 더블클릭해 설치하거나 `sudo apt install ./ursotts_1.1.1_amd64.deb` |
+| **Linux** (Ubuntu, Debian, Mint) | `ursoTTS-1.1.1-linux-amd64.deb` | 더블클릭해 설치하거나 `sudo apt install ./ursoTTS-1.1.1-linux-amd64.deb` |
 | **Linux** (일반 폴더) | `ursoTTS-1.1.1-linux-x86_64.tar.gz` | 압축을 풀고 안의 `ursoTTS`를 실행하세요. |
 
 - **처음 열 때:** Mac 앱은 Apple의 서명과 공증(notarization)을 받아 다른 앱처럼 바로 열립니다. Windows는 SmartScreen 창에서 한 번 **추가 정보** → **실행**을 누르세요. Linux에서 AppImage는 먼저 파일 실행을 허용하세요(오른쪽 클릭 → **속성** → **프로그램으로 실행 허용**, 또는 `chmod +x ursoTTS-*.AppImage`). .deb는 설치하면 앱 메뉴에 ursoTTS가 생기고, .tar.gz는 설치 없이 씁니다. 모든 과정을 [매뉴얼에 스크린샷과 함께](docs/MANUAL.ko.md#72-python-없이-설치하기-mac-windows-linux) 안내합니다.

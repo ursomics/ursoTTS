@@ -5,7 +5,7 @@
 #   sudo apt install libxcb-cursor0 libxkbcommon-x11-0 libegl1 libportaudio2
 #
 # Output: dist/ursoTTS-<version>-linux-x86_64.AppImage  one file, runs on most distributions
-#         dist/ursotts_<version>_amd64.deb                 installs to /opt/ursotts (Ubuntu, Debian, Mint...)
+#         dist/ursoTTS-<version>-linux-amd64.deb                 installs to /opt/ursotts (Ubuntu, Debian, Mint...)
 #         dist/ursoTTS-<version>-linux-x86_64.tar.gz      a plain folder, nothing installed
 # PyTorch comes from its CPU-only index: the CUDA build would make the file
 # larger than GitHub's 2 GB limit for release files.
@@ -120,5 +120,5 @@ Description: Voice-cloned narration in English and Korean
  (WAV, MP3 and SRT subtitles), with a desktop app in English and Korean.
 CTRL
 chmod -R u+rwX,go+rX,go-w "$DEB"
-dpkg-deb --root-owner-group -Zxz --build "$DEB" "dist/ursotts_${VERSION}_amd64.deb"
-echo "Built dist/ursotts_${VERSION}_amd64.deb"
+dpkg-deb --root-owner-group -Zxz --build "$DEB" "dist/ursoTTS-${VERSION}-linux-amd64.deb"
+echo "Built dist/ursoTTS-${VERSION}-linux-amd64.deb"
